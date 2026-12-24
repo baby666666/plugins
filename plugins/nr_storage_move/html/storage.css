@@ -1,0 +1,37 @@
+.nr-storage { text-align:center; }
+.nr-storage .nr-summary { padding-top:20px; }
+.nr-storage .nr-summary > b { display:block; margin-bottom:5px; }
+.nr-storage .nr-volume { color:#8190a2; overflow-wrap:anywhere; }
+.nr-storage button { font:inherit; background:none; cursor:pointer; border:0; padding:0; line-height:1.5; color:#1686e6; }
+.nr-storage button:hover:not(:disabled) { color:#076cc0; }
+.nr-storage button:disabled { opacity:.55; cursor:default; }
+.nr-storage .nr-notice { color:#168860; }
+.nr-storage .nr-mask { position:fixed; inset:0; z-index:6000; display:flex; align-items:center; justify-content:center; background:rgba(16,34,55,.42); text-align:left; }
+.nr-storage .nr-dialog { display:flex; flex-direction:column; width:560px; max-width:94vw; max-height:92vh; margin:auto; padding:0; border:0; background:white; color:#344254; border-radius:7px; font:14px/1.6 Arial,"Microsoft YaHei",sans-serif; box-shadow:0 12px 40px rgba(20,42,68,.22); outline:none; }
+.nr-storage .nr-dialog * { box-sizing:border-box; }
+.nr-dialog header,.nr-dialog footer { display:flex; flex:none; align-items:center; padding:15px 22px; }
+.nr-dialog header { justify-content:space-between; border-bottom:1px solid #e7ecf0; }
+.nr-dialog header strong { font-size:17px; }
+.nr-dialog .nr-content { overflow:auto; padding:18px 22px; }
+.nr-dialog .nr-path { overflow-wrap:anywhere; margin-bottom:12px; }
+.nr-dialog code { color:#304e73; font:13px/1.6 monospace; }
+.nr-dialog .nr-dest { margin:12px 0 0; }
+.nr-dialog .nr-row { display:flex; align-items:center; gap:12px; padding:13px; margin:8px 0; border:1px solid #dae2eb; border-radius:5px; cursor:pointer; white-space:normal; }
+.nr-dialog .nr-row:hover:not(.nr-disabled),.nr-dialog .nr-row.nr-selected { background:#f2f9ff; border-color:#2399f4; }
+.nr-dialog .nr-disabled { cursor:default; color:#768595; background:#f7f9fb; }
+.nr-dialog .nr-row input { margin:0; width:16px; height:16px; flex:none; cursor:inherit; accent-color:#1686e6; }
+.nr-dialog .nr-disk { flex:1; overflow-wrap:anywhere; }
+.nr-dialog .nr-free { max-width:58%; text-align:right; font-size:13px; }
+.nr-dialog small { display:block; margin:2px 0 0; font-size:12px; color:#637489; }
+.nr-dialog .nr-empty,.nr-dialog .nr-error { padding:14px; border-radius:4px; background:#f3f7fa; }
+.nr-dialog .nr-error { color:#a54126; background:#fff5ef; }
+.nr-dialog .nr-hint { font-size:13px; color:#647485; margin-top:15px; }
+.nr-dialog footer { justify-content:flex-end; gap:10px; border-top:1px solid #e7ecf0; }
+.nr-dialog footer button { border-radius:4px; padding:7px 18px; color:#40536a; border:1px solid #d2dae4; }
+.nr-dialog footer .nr-confirm { background:#1686e6; color:white; border-color:#1686e6; }
+.nr-dialog footer .nr-confirm:hover:not(:disabled) { background:#0d72ca; color:white; }
+@media(max-width:480px) {
+    .nr-dialog header,.nr-dialog footer,.nr-dialog .nr-content { padding:12px; }
+    .nr-dialog .nr-row { flex-wrap:wrap; gap:7px; padding:10px; }
+    .nr-dialog .nr-free { width:100%; max-width:none; padding-left:23px; text-align:left; }
+}

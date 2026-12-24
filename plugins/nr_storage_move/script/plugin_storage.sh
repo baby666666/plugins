@@ -1,23 +1,30 @@
 #!/bin/bash
-# Shared by the firmware's plugin manager and the offline migration utility.
-# All public operations run in a subshell holding the storage lock.
+# The market calls plugin_storage_list for display and runs
+# plugin_storage_locked plugin_storage_prepare "$id" only on confirmation.
 plugin_storage_device() {
     stat -c '%d' "$1" 2>/dev/null
 }
 
-plugin_storage_free_kib() {
+plugin_storage_capacity_kib() {
     { df -Pk "$1" 2>/dev/null || df -k "$1" 2>/dev/null; } |
-        awk 'NR>1 && NF>=5 {free=$(NF-2)} END {if (free ~ /^[0-9]+$/) print free}'
+        awk 'NR>1 && NF>=5 {total=$(NF-4); free=$(NF-2)}
+            END {if (total ~ /^[0-9]+$/ && free ~ /^[0-9]+$/) print total, free}'
 }
 
-plugin_storage_mount_ok() {
-    local disk="$1" dev system sysdev
-    # Only Linux data volumes explicitly mounted by iKuai. Bind mounts,
-    # stale directories, and aliases of the root/config/log volumes are excluded.
+# Identify the mount, not the display name or the order of disk_user links.
+# The list can show a mounted but ineligible partition with a disabled action.
+plugin_storage_mount_id() {
+    local disk="$1" boot=""
     [[ "$disk" == /etc/disk/* && "$disk" =~ ^/[a-zA-Z0-9_./-]+$ ]] || return 1
-    [ "$(readlink -f "$disk")" = "$disk" ] && [ -d "$disk" ] && [ -w "$disk" ] || return 1
-    awk -v target="$disk" '
+    if [ -r /proc/sys/kernel/random/boot_id ]; then
+        read -r boot < /proc/sys/kernel/random/boot_id || return 1
+        [[ "$boot" =~ ^[0-9a-f-]{36}$ ]] || return 1
+        boot="-$boot"
+    fi
+    awk -v target="$disk" -v boot="$boot" -v mode="${2:-}" '
         $5==target {
+            id=$1 "-" $3
+            sub(/:/, "-", id)
             ok=0
             for(i=7;i<=NF;i++) if($i=="-") {
                 ok=($4=="/" && $6 ~ /(^|,)rw(,|$)/ && $(i+1) ~ /^(ext[234]|xfs|btrfs|f2fs)$/ &&
@@ -25,8 +32,18 @@ plugin_storage_mount_ok() {
                 break
             }
         }
-        END { exit !ok }
-    ' /proc/self/mountinfo || return 1
+        END {
+            if (id !~ /^[0-9]+-[0-9]+-[0-9]+$/ || (!ok && mode!="list")) exit 1
+            print "disk-" id boot
+        }
+    ' /proc/self/mountinfo
+}
+
+plugin_storage_mount_ok() {
+    local disk="$1" id dev system sysdev
+    id=$(plugin_storage_mount_id "$disk") || return 1
+    [ -z "${2:-}" ] || [ "$id" = "$2" ] || return 1
+    [ "$(readlink -f "$disk")" = "$disk" ] && [ -d "$disk" ] && [ -w "$disk" ] || return 1
     dev=$(plugin_storage_device "$disk") || return 1
     [ -n "$dev" ] || return 1
     for system in / /etc/mnt /etc/log /tmp /boot; do
@@ -44,46 +61,21 @@ plugin_storage_empty() {
     return 0
 }
 
-plugin_storage_pick() {
-    local link disk dest free marked best="" best_free=-1 best_mark=-1
-    for link in /etc/disk_user/*; do
-        [ -L "$link" ] && [ -d "$link" ] || continue
-        disk=$(readlink -f "$link") || continue
-        plugin_storage_mount_ok "$disk" || continue
-        dest="$disk/ik-plugin-dir"
-        [ ! -L "$dest" ] || continue
-        marked=0
-        if [ -e "$dest" ]; then
-            [ -d "$dest" ] && plugin_storage_empty "$dest" || continue
-            marked=1
-        fi
-        free=$(plugin_storage_free_kib "$disk")
-        [[ "$free" =~ ^[0-9]+$ ]] && ((free >= $1)) || continue
-        if ((marked > best_mark || (marked == best_mark && free > best_free))); then
-            best=$disk
-            best_free=$free
-            best_mark=$marked
-        fi
-    done
-    [ -n "$best" ] || return 1
-    printf '%s\n' "$best"
-}
-
 plugin_storage_valid() {
-    local dir="$EXT_PLUGIN_IPK_DIR" link disk dev diskdev
+    local dir="${1:-$EXT_PLUGIN_IPK_DIR}" marker="${2-${EXT_PLUGIN_STORAGE_ID:-}}" link disk dev diskdev
     [[ "$dir" == /etc/disk/*/ik-plugin-dir && "$dir" =~ ^/[a-zA-Z0-9_./-]+$ ]] || return 1
     [ -d "$dir" ] && [ "$(readlink -f "$dir")" = "$dir" ] || return 1
     for link in /etc/disk_user/*; do
         [ -L "$link" ] || continue
         disk=$(readlink -f "$link") || continue
         [[ "$dir" == "$disk"/* ]] || continue
-        plugin_storage_mount_ok "$disk" || continue
+        plugin_storage_mount_ok "$disk" "${3:-}" || continue
         dev=$(plugin_storage_device "$dir") && diskdev=$(plugin_storage_device "$disk") || continue
         [ -n "$dev" ] && [ "$dev" = "$diskdev" ] || continue
         # An existing externally configured location can predate the marker.
-        if [ -n "${EXT_PLUGIN_STORAGE_ID:-}" ]; then
+        if [ -n "$marker" ]; then
             [ -f "$dir/.storage-id" ] && [ ! -L "$dir/.storage-id" ] &&
-                [ "$(cat "$dir/.storage-id")" = "$EXT_PLUGIN_STORAGE_ID" ] || continue
+                [ "$(cat "$dir/.storage-id")" = "$marker" ] || continue
         fi
         return 0
     done
@@ -135,23 +127,40 @@ plugin_storage_alist_source() {
     fi
 }
 
-plugin_storage_choose_and_copy() (
-    local cfg=/etc/mnt/plugins/configs/config.sh old="$EXT_PLUGIN_IPK_DIR"
-    local file size need=16384 disk dst stage token newcfg="" dev incoming="${1:-0}"
-    local -a payload=()
-    local alist_dir
-    [[ "$incoming" =~ ^[0-9]+$ ]] || return 1
-    need=$((need + incoming))
-    umask 077
-    [ ! -L "$old" ] && [ -f "$cfg" ] && [ ! -L "$cfg" ] || return 1
+# Populate the caller's local migration plan. Listing and confirmation use
+# the same checks. A saved path alone cannot identify an external volume.
+plugin_storage_scan() {
+    local cfg=/etc/mnt/plugins/configs/config.sh old file size
+    unset EXT_PLUGIN_IPK_DIR EXT_PLUGIN_STORAGE_ID EXT_PLUGIN_RUN_INMEM
+    problem="无法读取插件配置。"
+    [ -f "$cfg" ] && [ ! -L "$cfg" ] && . "$cfg" || return 1
     [ "$(grep -c '^EXT_PLUGIN_IPK_DIR=' "$cfg")" = 1 ] || return 1
-    alist_dir=$(plugin_storage_alist_source "$old") || return 1
+    problem="仅支持默认的内存运行模式。"
+    [ "$EXT_PLUGIN_RUN_INMEM" = yes ] || return 1
+    old="$EXT_PLUGIN_IPK_DIR"
+    old_mount=""
+    problem="原插件路径异常或原数据盘未就绪。"
+    [ ! -L "$old" ] && { [ ! -e "$old" ] || [ -d "$old" ]; } || return 1
+    case "$old" in
+        /etc/log/plugins|/etc/mnt/plugins)
+            [ -z "${EXT_PLUGIN_STORAGE_ID:-}" ] || return 1 ;;
+        /etc/disk/*/ik-plugin-dir)
+            problem="原外置目录没有磁盘标记，无法确认原盘。"
+            [ -n "${EXT_PLUGIN_STORAGE_ID:-}" ] || return 1
+            problem="原数据盘未就绪或磁盘标记不一致。"
+            old_mount=$(plugin_storage_mount_id "${old%/*}") &&
+                plugin_storage_valid "$old" "$EXT_PLUGIN_STORAGE_ID" "$old_mount" || return 1 ;;
+        *) return 1 ;;
+    esac
+    problem="AList 数据目录冲突或异常，请先备份并确认有效副本。"
+    alist_dir=$(plugin_storage_alist_source "$old" 2>/dev/null) || return 1
     if [ -d "$alist_dir" ] || [ -f "$old/alist.ipk" ]; then
-        if ! command -v pidof >/dev/null || pidof alist >/dev/null 2>&1; then
-            echo "请先在插件管理中停止 AList，再迁移其数据库。" >&2
-            return 1
-        fi
+        problem="请先在插件管理中停止 AList，再迁移其数据库。"
+        command -v pidof >/dev/null && ! pidof alist >/dev/null 2>&1 || return 1
     fi
+    problem="原插件文件异常或无法统计空间。"
+    need=16384
+    payload=()
     for file in "$old"/*.ipk "$alist_dir"; do
         [ ! -L "$file" ] || return 1
         [ -e "$file" ] || continue
@@ -166,10 +175,92 @@ plugin_storage_choose_and_copy() (
         need=$((need + size))
         payload+=("$file")
     done
-    disk=$(plugin_storage_pick "$need") || {
-        echo "未找到已挂载且空间足够的独立数据分区。请检查磁盘管理和 ik-plugin-dir 目录。" >&2
+    problem=""
+}
+
+# With no selection emit one JSON record per mount. With an explicit ID emit
+# only the corresponding path, and only if that same mount is still eligible.
+plugin_storage_disks() {
+    local chosen="${1:-}" link disk id dest total free active reason seen=" "
+    for link in /etc/disk_user/*; do
+        [ -L "$link" ] && [ -d "$link" ] || continue
+        disk=$(readlink -f "$link") || continue
+        id=$(plugin_storage_mount_id "$disk" list) || continue
+        [ -z "$chosen" ] || [ "$chosen" = "$id" ] || continue
+        [[ "$seen" != *" $id "* ]] || continue
+        seen="$seen$id "
+        dest="$disk/ik-plugin-dir"
+        active=false
+        [[ "${EXT_PLUGIN_IPK_DIR:-}" == "$disk"/* ]] && active=true
+        read -r total free <<< "$(plugin_storage_capacity_kib "$disk")"
+        if ! [[ "$total" =~ ^[0-9]+$ && "$free" =~ ^[0-9]+$ ]]; then
+            total=0
+            free=0
+        fi
+        reason="$problem"
+        if [ -z "$reason" ]; then
+            if [ "$active" = true ]; then
+                reason="当前正在使用此分区。"
+            elif ! plugin_storage_mount_ok "$disk" "$id"; then
+                reason="需要可写且受支持的独立数据分区。"
+            elif [ -L "$dest" ] || { [ -e "$dest" ] &&
+                    { [ ! -d "$dest" ] || [ ! -w "$dest" ] || [ ! -r "$dest" ] ||
+                      [ ! -x "$dest" ] || ! plugin_storage_empty "$dest"; }; }; then
+                reason="ik-plugin-dir 必须是可读写的普通空目录。"
+            elif ((total == 0 || free < need)); then
+                reason="分区空间不足，迁移后需至少保留 16 MiB。"
+            fi
+        fi
+        if [ -n "$chosen" ]; then
+            [ -z "$reason" ] || { echo "$reason" >&2; return 1; }
+            printf '%s\n' "$disk"
+            return 0
+        fi
+        jq -c -n --arg id "$id" --arg display "${link##*/}" --arg path "$disk" \
+            --arg total "$total" --arg free "$free" --arg active "$active" --arg reason "$reason" \
+            '{id:$id,label:$display,path:$path,total:($total|tonumber),free:($free|tonumber),
+              active:($active=="true"),selectable:($reason==""),reason:$reason}' || return 1
+    done
+    if [ -n "$chosen" ]; then
+        echo "所选分区未挂载或选择已过期，请刷新后重选。" >&2
         return 1
-    }
+    fi
+    return 0
+}
+
+plugin_storage_list() (
+    local need alist_dir old_mount problem disks ready=true
+    local -a payload
+    plugin_storage_scan >/dev/null 2>&1 || ready=false
+    disks=$(plugin_storage_disks) || return 1
+    printf '%s\n' "$disks" | jq -c -s --arg current "${EXT_PLUGIN_IPK_DIR:-}" \
+        --arg ready "$ready" --arg reason "$problem" \
+        '{current:$current,ready:($ready=="true"),reason:$reason,disks:.}'
+)
+
+# Only archive a managed directory after every package was safely copied
+# and removed from the source. Data and the old configuration stay together.
+plugin_storage_archive() (
+    local old="$1" backup=".ik-backup-$2" entry
+    cd "${old%/*}" && [ . -ef "${old%/*}" ] || return 1
+    [ ! -e "$backup" ] && [ ! -L "$backup" ] || return 1
+    for entry in ik-plugin-dir/* ik-plugin-dir/.[!.]* ik-plugin-dir/..?*; do
+        [ -e "$entry" ] || [ -L "$entry" ] || continue
+        [ ! -L "$entry" ] || return 1
+        case "${entry##*/}" in
+            alist|.storage-id|.config.before) ;;
+            *) return 1 ;;
+        esac
+    done
+    plugin_storage_valid "$old" "$3" "$4" && mv ik-plugin-dir "$backup"
+)
+
+plugin_storage_copy() (
+    local disk="$1" id="$2" cfg=/etc/mnt/plugins/configs/config.sh
+    local old="$EXT_PLUGIN_IPK_DIR" old_id="${EXT_PLUGIN_STORAGE_ID:-}"
+    local file dst stage token newcfg="" dev
+    umask 077
+    plugin_storage_mount_ok "$disk" "$id" || return 1
     dev=$(plugin_storage_device "$disk") || return 1
     # Hold a reference to the selected filesystem throughout the copy.
     cd "$disk" && [ "$(plugin_storage_device .)" = "$dev" ] || return 1
@@ -204,7 +295,8 @@ plugin_storage_choose_and_copy() (
         -e '/^EXT_PLUGIN_STORAGE_ID=/d' "$cfg" > "$newcfg" || return 1
     printf '\nEXT_PLUGIN_STORAGE_ID=%s\n' "$token" >> "$newcfg" || return 1
     bash -n "$newcfg" && grep -Fxq "EXT_PLUGIN_IPK_DIR=$dst" "$newcfg" || return 1
-    plugin_storage_mount_ok "$disk" && [ "$(plugin_storage_device "$disk")" = "$dev" ] &&
+    [ -z "$old_mount" ] || plugin_storage_valid "$old" "$old_id" "$old_mount" || return 1
+    plugin_storage_mount_ok "$disk" "$id" && [ "$(plugin_storage_device "$disk")" = "$dev" ] &&
         plugin_storage_same "$cfg" "$stage/.config.before" || return 1
     [ ! -L ik-plugin-dir ] || return 1
     if [ -e ik-plugin-dir ]; then rmdir ik-plugin-dir || return 1; fi
@@ -214,7 +306,9 @@ plugin_storage_choose_and_copy() (
     sync || return 1
     EXT_PLUGIN_IPK_DIR="$dst"
     EXT_PLUGIN_STORAGE_ID="$token"
-    if ! plugin_storage_valid || ! plugin_storage_same "$cfg" ik-plugin-dir/.config.before ||
+    if ! plugin_storage_valid "$dst" "$token" "$id" ||
+            { [ -n "$old_mount" ] && ! plugin_storage_valid "$old" "$old_id" "$old_mount"; } ||
+            ! plugin_storage_same "$cfg" ik-plugin-dir/.config.before ||
             ! mv -f "$newcfg" "$cfg"; then
         # Roll back only our own staging tree, never another disk's contents.
         if [ "$(cat ik-plugin-dir/.storage-id 2>/dev/null)" = "$token" ]; then
@@ -227,34 +321,37 @@ plugin_storage_choose_and_copy() (
     # Only release redundant package bytes. Keep the old AList data as a backup.
     for file in "${payload[@]}"; do
         [ -f "$file" ] && [ ! -L "$file" ] || continue
-        plugin_storage_valid && plugin_storage_same "$file" "$dst/${file##*/}" || {
+        plugin_storage_valid "$dst" "$token" "$id" &&
+            { [ -z "$old_mount" ] || plugin_storage_valid "$old" "$old_id" "$old_mount"; } &&
+            plugin_storage_same "$file" "$dst/${file##*/}" || {
             echo "已切换路径，旧文件发生变化或磁盘离线，停止清理旧副本。" >&2
-            break
+            return 0
         }
         rm -f "$file" || echo "旧安装包未能清理，已保留副本。" >&2
     done
+    if [ -n "$old_mount" ]; then
+        plugin_storage_valid "$dst" "$token" "$id" &&
+            plugin_storage_archive "$old" "$token" "$old_id" "$old_mount" ||
+            echo "已切换，旧目录保留在原位置，请检查后再切回。" >&2
+    fi
     return 0
 )
 
 plugin_storage_prepare() {
-    local cfg=/etc/mnt/plugins/configs/config.sh
-    unset EXT_PLUGIN_STORAGE_ID
-    . "$cfg" || return 1
-    if [ "$EXT_PLUGIN_RUN_INMEM" != yes ]; then
-        echo "检测到自定义运行模式，保留原设置。" >&2
+    local need alist_dir old_mount problem disk
+    local -a payload
+    if [ "$#" != 1 ] || ! [[ "$1" =~ ^disk-[0-9]+-[0-9]+-[0-9]+(-[0-9a-f-]{36})?$ ]]; then
+        echo "请先在分区列表中选择一个有效的数据分区。" >&2
         return 1
     fi
-    case "$EXT_PLUGIN_IPK_DIR" in
-        /etc/log/plugins|/etc/mnt/plugins)
-            if [ -n "${EXT_PLUGIN_STORAGE_ID:-}" ]; then
-                echo "检测到原数据盘记录，当前路径已变化。请核对原数据盘及备份。" >&2
-                return 1
-            fi
-            plugin_storage_choose_and_copy "${1:-0}" || return 1
-            . "$cfg" || return 1 ;;
-    esac
-    plugin_storage_valid || {
-        echo "原插件数据盘未就绪，请挂载原分区。没有切换到系统盘。" >&2
+    plugin_storage_scan || { echo "$problem" >&2; return 1; }
+    disk=$(plugin_storage_disks "$1") || return 1
+    plugin_storage_copy "$disk" "$1" || {
+        echo "迁移失败，请检查磁盘、文件和配置状态。" >&2
+        return 1
+    }
+    . /etc/mnt/plugins/configs/config.sh && plugin_storage_valid "$EXT_PLUGIN_IPK_DIR" "$EXT_PLUGIN_STORAGE_ID" "$1" || {
+        echo "切换后未能确认目标分区，请检查挂载和配置。" >&2
         return 1
     }
 }

@@ -1,11 +1,11 @@
 {
     "name": "nr_storage_move",
-    "alias": "插件存储迁移",
+    "alias": "扩展存储设置",
     "manufacturer": "baby666666",
-    "version": "1.0.0",
+    "version": "2.0.0",
     "type": "external",
-    "description": "仅适用于 NativeRouting 3.7.27 x64 默认插件模式。安装即迁移，请先备份、停止 AList，并挂载可长期在线的数据分区。工具会把已有和后续插件安装包存放到数据分区，完成后不常驻。",
-    "releasenotes": "优先选择根目录有空 ik-plugin-dir 的合适分区，否则选择可用空间最大的合适分区。复制校验成功后再切换路径并清理重复安装包。请保持数据盘在线。",
+    "description": "适用于 NativeRouting 3.7.27 x64 插件市场 2.0.5。安装后重新打开插件市场，在扩展存储空间下手动选择分区。确认前不会迁移，请先备份并停止 AList。",
+    "releasenotes": "原插件存储迁移工具改为手动选盘。安装、启动和刷新均不自动切换。确认后迁移已有安装包并修改后续安装目录，可再次更换分区。",
     "arch": [
         "x86_64"
     ]

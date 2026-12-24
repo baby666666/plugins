@@ -1924,23 +1924,37 @@
     {
       "directory": "nr_storage_move",
       "name": "nr_storage_move",
-      "status": "added",
-      "previous_package_version": null,
-      "package_version": "1.0.0",
+      "status": "updated",
+      "previous_package_version": "1.0.0",
+      "package_version": "2.0.0",
       "runtime_change": "仓库自有脚本",
-      "note": "NativeRouting 3.7.27 x64 一次性插件存储迁移工具",
+      "note": "NativeRouting 3.7.27 x64 插件市场 2.0.5 手动选择扩展分区，确认后才迁移",
       "references": [],
       "artifacts": [
         {
-          "path": "plugins/nr_storage_move/install.sh",
-          "sha256": "ee49210f9093c4212494fd22d0fcfe428bcd56161ddfc8facb912547775b41a9",
+          "path": "plugins/nr_storage_move/html/index.html",
+          "sha256": "888eed9bfc01c0877ff600acb22123c72708cdfaf8d3bcdf90658828c6c6301d",
           "source": {
             "type": "local"
           }
         },
         {
-          "path": "plugins/nr_storage_move/script/plugin_storage.sh",
-          "sha256": "4cfbe28cbfbb28de922d15610a60948b645fd3636372ffda7c57e7f12a6260b4",
+          "path": "plugins/nr_storage_move/html/storage.css",
+          "sha256": "8af1b268c1d83714fec592095a40f39233caf6be407ddbf75a7697f99e363f92",
+          "source": {
+            "type": "local"
+          }
+        },
+        {
+          "path": "plugins/nr_storage_move/html/storage.js",
+          "sha256": "b27f410c0a8129cdf12776795e0d3afc2dd41d0d3032ef74d17ddeb7adea4503",
+          "source": {
+            "type": "local"
+          }
+        },
+        {
+          "path": "plugins/nr_storage_move/install.sh",
+          "sha256": "af67da0500530d033e314ee70964bb7445998ec1b9f6d834d398ffed70b18d7f",
           "source": {
             "type": "local"
           }
@@ -1948,6 +1962,41 @@
         {
           "path": "plugins/nr_storage_move/logo.png",
           "sha256": "76c6772c27e5290a599384da612bf4a86b08f205b04e7ccdfcdbf5dfd86cc43e",
+          "source": {
+            "type": "local"
+          }
+        },
+        {
+          "path": "plugins/nr_storage_move/metadata.json",
+          "sha256": "a6d3c667ec46bba70f2126b29505f0c3aec19189d18e8d54f89dfc69700d3783",
+          "source": {
+            "type": "local"
+          }
+        },
+        {
+          "path": "plugins/nr_storage_move/script/market-actions.sh",
+          "sha256": "766bc6582bfddb48fc4307d7cc1f60c338af876e002b20006d9a04ca5ecafae9",
+          "source": {
+            "type": "local"
+          }
+        },
+        {
+          "path": "plugins/nr_storage_move/script/plugin_storage.sh",
+          "sha256": "0c30a275f85ec6dccadd1ead82e3552f7f0e5fb7c7661ae2f2bf18d0b5ea74d9",
+          "source": {
+            "type": "local"
+          }
+        },
+        {
+          "path": "plugins/nr_storage_move/script/render.awk",
+          "sha256": "fed4f135a2c2fe957dd47ec5d009e7c97bdc4476cf1c726b73dbc70ac4c2ff40",
+          "source": {
+            "type": "local"
+          }
+        },
+        {
+          "path": "plugins/nr_storage_move/script/service.sh",
+          "sha256": "dff7dae80cca93bfbd440e8fcee42a250c722b8189289f51bf26bf3d1982579b",
           "source": {
             "type": "local"
           }
