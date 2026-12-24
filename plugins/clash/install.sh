@@ -55,6 +55,10 @@ install()
 		cp -rf $INSTALL_DIR/bin/configs $EXT_PLUGIN_CONFIG_DIR/$PLUGIN_NAME
 	fi
 
+	# Upgrade settings without deleting subscriptions, rules or persistent data.
+	sh "$INSTALL_DIR/script/migrate_config.sh" \
+		"$EXT_PLUGIN_CONFIG_DIR/$PLUGIN_NAME/configs" "$INSTALL_DIR/bin" || return 1
+
 	debug "重建配置文件软连接"
 	rm -rf $INSTALL_DIR/bin/configs 
 	mkdir -p $EXT_PLUGIN_CONFIG_DIR/$PLUGIN_NAME/yamls

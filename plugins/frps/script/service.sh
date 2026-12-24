@@ -1,6 +1,5 @@
 #!/bin/bash /etc/ikcommon
 PLUGIN_NAME="frps"
-PLUGIN_NAME ="frps"
 . /etc/mnt/plugins/configs/config.sh
 
 if [ ! -f /usr/bin/frps ]; then
@@ -51,7 +50,7 @@ start() {
 
     ln -s $EXT_PLUGIN_CONFIG_DIR/frps/frps.ini /usr/ikuai/www/frps.txt
 
-    frps -c $EXT_PLUGIN_CONFIG_DIR/frps/frps.ini >/dev/dell &
+    frps -c $EXT_PLUGIN_CONFIG_DIR/frps/frps.ini >/dev/null &
     echo "9" >>/tmp/frpsstart.log
 }
 
@@ -61,7 +60,7 @@ frps_start() {
     if [ ! -f $EXT_PLUGIN_CONFIG_DIR/frps/frps.ini ]; then
         echo "2" >>/tmp/frpsstart.log
         echo "[common]" >$EXT_PLUGIN_CONFIG_DIR/frps/frps.ini
-        echo "bindPort = 7000" >>$EXT_PLUGIN_CONFIG_DIR/frps/frps.ini
+        echo "bind_port = 7000" >>$EXT_PLUGIN_CONFIG_DIR/frps/frps.ini
         echo "dashboard_port = 7001" >>$EXT_PLUGIN_CONFIG_DIR/frps/frps.ini
         echo "dashboard_user = admin" >>$EXT_PLUGIN_CONFIG_DIR/frps/frps.ini
         echo "dashboard_pwd = admin	" >>$EXT_PLUGIN_CONFIG_DIR/frps/frps.ini

@@ -2,12 +2,16 @@
     "name": "clash",
     "alias": "Clash",
     "manufacturer": "iKuai",
-    "version": "2.1.1",
+    "version": "2.2.0",
     "type": "external",
-    "upgradetype": "reinstall",
+    "upgradetype": "upgrade",
     "description": "ShellClash <br>Github地址：<a>https://github.com/juewuy/ShellCrash</a>",
-    "releasenotes": "更新说明：<br>1、升级到最新1.9.2beta3版，同步升级内核为mihome1.19.3。<br>2、默认开启域名嗅探和禁用QUIC流量。",
-    "arch": ["arm64", "mipsle", "x86_64"],
+    "releasenotes": "更新说明：<br>升级 ShellCrash 至 1.9.4、Mihomo 至 1.19.36；迁移旧版开关配置并保留订阅和自定义规则。",
+    "arch": [
+        "arm64",
+        "mipsle",
+        "x86_64"
+    ],
     "bin": {
         "arm64": {
             "bins/CrashCore-arm64.tar.gz": "bin/CrashCore.tar.gz",
@@ -21,5 +25,6 @@
             "bins/CrashCore-x86_64.tar.gz": "bin/CrashCore.tar.gz",
             "bins/ttyd-x86_64": "bin/ttyd"
         }
-    }
+    },
+    "upstream_version": "ShellCrash 1.9.4 / mihomo 1.19.36 / ttyd 1.7.7"
 }

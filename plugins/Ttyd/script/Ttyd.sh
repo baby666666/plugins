@@ -23,9 +23,9 @@ Ttyd_start(){
 
 
 if jq --arg app "root" -e '.app | split(",") | index($app)' $payload >/dev/null; then
-	ttyd -c admin:ttyd -p 2222 -i 0.0.0.0  /bin/bash >/dev/null &
+	ttyd -W -c admin:ttyd -p 2222 -i 0.0.0.0  /bin/bash >/dev/null &
  else
-	ttyd -c admin:ttyd -p 2222 -i 0.0.0.0 /etc/setup/rc >/dev/null &
+	ttyd -W -c admin:ttyd -p 2222 -i 0.0.0.0 /etc/setup/rc >/dev/null &
 fi
 
 

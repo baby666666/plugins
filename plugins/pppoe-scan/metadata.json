@@ -2,9 +2,12 @@
     "name": "pppoe_scan",
     "alias": "PPPoE Scan",
     "manufacturer": "iKuai",
-    "version": "1.0.0",
+    "version": "1.0.1",
     "type": "external",
     "description": "扫描 PPPoE 服务器",
-    "releasenotes": "",
-    "arch": ["x86_64"]
+    "releasenotes": "更新说明：<br>升级 PPPoE discovery 至 ppp 2.5.5 静态构建，保留接口、次数及超时参数。",
+    "arch": [
+        "x86_64"
+    ],
+    "upstream_version": "2.5.5"
 }

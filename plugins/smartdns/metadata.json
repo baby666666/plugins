@@ -2,10 +2,14 @@
     "name": "smartdns",
     "alias": "SmartDNS",
     "manufacturer": "iKuai",
-    "version": "2.0.0",
+    "version": "2.0.1",
     "type": "external",
     "description": "smartdns - 一个本地DNS服务器，获取最快的网站IP，获得最佳上网体验，支持DoH，DoT。<br>详情查看:<a>https://github.com/pymumu/smartdns</a>",
-    "arch": ["arm64", "mipsle", "x86_64"],
+    "arch": [
+        "arm64",
+        "mipsle",
+        "x86_64"
+    ],
     "bin": {
         "arm64": {
             "bins/smartdns-arm64": "bin/smartdns"
@@ -16,5 +20,7 @@
         "x86_64": {
             "bins/smartdns-x86_64": "bin/smartdns"
         }
-    }
+    },
+    "upstream_version": "48.5",
+    "releasenotes": "更新说明：<br>升级 SmartDNS 至 Release48.5，保留配置；MIPS 使用静态软浮点构建，保持原设备 ABI。"
 }

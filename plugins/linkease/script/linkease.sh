@@ -9,29 +9,16 @@ start() {
         return
     fi
 
-    if [ ! -d /etc/log/chroot ]; then
-        mkdir /etc/log/chroot/linkease -p
-        cp $plugin_dir/../bin /etc/log/chroot/linkease -r
-        chmod +x /etc/log/chroot/linkease/data/linkease
-    else
-        rm $plugin_dir/../bin/* -rf
-
-    fi
-
-    if [ ! -f /etc/log/chroot/linkease/data/linkease ]; then
-        mkdir /etc/log/chroot/linkease/ -p
-        cp $plugin_dir/../bin /etc/log/chroot/linkease/ -r
-        chmod +x /etc/log/chroot/linkease/data/linkease
-        rm $plugin_dir/../bin/* -rf
-    fi
-
-    if [ -f $plugin_dir/../bin/linkease ]; then
-        rm $plugin_dir/../bin/linkease -f
-    fi
-
     if killall -q -0 linkease; then
         return
     fi
+
+    # Keep runtime data in place and refresh executables after an upgrade.
+    mkdir -p /etc/log/chroot/linkease/data
+    cp -rf "$plugin_dir/../bin/." /etc/log/chroot/linkease/data/ || return 1
+    chmod +x /etc/log/chroot/linkease/data/linkease \
+        /etc/log/chroot/linkease/data/linkease-media \
+        /etc/log/chroot/linkease/data/heif-converter
 
     sh $plugin_dir/chroot_mount.sh >/dev/null &
 
@@ -42,7 +29,7 @@ start() {
     cp /etc/resolv.conf /etc/log/chroot/etc/resolv.conf
     cp /etc/hosts /etc/log/chroot/etc/hosts
 
-    if [ ! -d "/etc/log/chroot/etc/hosts.d"]; then
+    if [ ! -d "/etc/log/chroot/etc/hosts.d" ]; then
         mkdir -p "/etc/log/chroot/etc/hosts.d"
     fi
 
