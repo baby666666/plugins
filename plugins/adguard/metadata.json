@@ -1,0 +1,29 @@
+{
+    "name": "adguard",
+    "alias": "AdGuardHome",
+    "manufacturer": "iKuai",
+    "version": "2.0.3",
+    "type": "external",
+    "description": "AdGuard Home是一个用于拦截广告和跟踪的 DNS 服务器，使您网络冲浪更快速，更安全，更便捷！<br>官网地址：<a>https://adguard.com/</a>",
+    "releasenotes": "更新说明：<br>升级 AdGuard Home 至稳定版 1.0.3，保留配置及现有目录布局。",
+    "arch": [
+        "arm64",
+        "mipsle",
+        "x86_64"
+    ],
+    "bin": {
+        "arm64": {
+            "bins/AdGuardHome-arm64.tar.gz": "bin/AdGuardHome.tar.gz"
+        },
+        "mipsle": {
+            "bins/AdGuardHome-mipsle.tar.gz": "bin/AdGuardHome.tar.gz"
+        },
+        "x86_64": {
+            "bins/AdGuardHome-x86_64.tar.gz": "bin/AdGuardHome.tar.gz"
+        }
+    },
+    "include": [
+        "config"
+    ],
+    "upstream_version": "1.0.3"
+}

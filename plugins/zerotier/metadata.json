@@ -1,0 +1,13 @@
+{
+    "name": "zerotier",
+    "alias": "Zerotier",
+    "manufacturer": "iKuai",
+    "version": "1.1.10",
+    "type": "external",
+    "description": "ZeroTier 是一款开源的虚拟局域网（VPN）解决方案，旨在通过软件定义的网络技术让设备跨越不同的网络环境（如局域网、广域网、互联网等）进行无缝连接。<br>详情访问：<a>https://www.zerotier.com/</a>",
+    "releasenotes": "更新说明：<br>升级 ZeroTier 至 1.16.2，使用 x86_64 静态构建，保留网络配置。",
+    "arch": [
+        "x86_64"
+    ],
+    "upstream_version": "1.16.2"
+}

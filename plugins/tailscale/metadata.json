@@ -1,0 +1,13 @@
+{
+    "name": "tailscale",
+    "alias": "Tailscale",
+    "manufacturer": "iKuai",
+    "version": "1.106.6",
+    "type": "external",
+    "description": "Tailscale 是一个基于 WireGuard 协议的 零配置 虚拟专用网络（VPN）解决方案，旨在为用户提供安全、简单和高效的网络连接。",
+    "arch": [
+        "x86_64"
+    ],
+    "upstream_version": "1.106.6",
+    "releasenotes": "更新说明：<br>升级至官方稳定源当前可下载的静态版 1.106.6，保留登录状态和配置。"
+}

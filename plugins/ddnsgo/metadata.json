@@ -1,0 +1,29 @@
+{
+    "name": "ddnstod",
+    "alias": "DDNSTO",
+    "manufacturer": "iKuai",
+    "version": "2.0.1",
+    "type": "external",
+    "description": "‌DDNSTO是一种远程控制工具，支持多种设备和应用，无需公网IP，提供多种远程控制功能。。<br>地址：<a>https://www.kooldns.cn/</a>",
+    "arch": [
+        "arm64",
+        "mipsle",
+        "x86_64"
+    ],
+    "bin": {
+        "arm64": {
+            "bins/ddnstod-arm64": "bin/ddnstod",
+            "bins/ddwebdav-arm64": "bin/ddwebdav"
+        },
+        "mipsle": {
+            "bins/ddnstod-mipsle": "bin/ddnstod",
+            "bins/ddwebdav-mipsle": "bin/ddwebdav"
+        },
+        "x86_64": {
+            "bins/ddnstod-x86_64": "bin/ddnstod",
+            "bins/ddwebdav-x86_64": "bin/ddwebdav"
+        }
+    },
+    "upstream_version": "4.2.9",
+    "releasenotes": "更新说明：<br>升级 DDNSTO 至 4.2.9；修正安装包内 ddnstod/ddwebdav 的目标路径，保留原有 token。"
+}

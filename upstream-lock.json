@@ -1,0 +1,2370 @@
+{
+  "schema_version": 1,
+  "checked_at": "2026-12-24",
+  "base_commit": "5f53c32c5a3404d0e35cae6fdf97619b19afa6b6",
+  "policy": "Prefer the newest verified release compatible with existing configuration; retained entries are not claimed to be latest.",
+  "plugins": [
+    {
+      "directory": "Ttyd",
+      "name": "Ttyd",
+      "status": "updated",
+      "previous_package_version": "1.1.9",
+      "package_version": "1.1.17",
+      "runtime_change": "1.6.3 → 1.7.7",
+      "note": "[ttyd](https://github.com/tsl0922/ttyd/releases/tag/1.7.7)；原独立 version 文件已为 1.1.16，统一升至 1.1.17；增加 `-W` 保持终端可写",
+      "references": [
+        "https://github.com/tsl0922/ttyd/releases/tag/1.7.7"
+      ],
+      "artifacts": [
+        {
+          "path": "plugins/Ttyd/data/ttyd",
+          "sha256": "8a217c968aba172e0dbf3f34447218dc015bc4d5e59bf51db2f2cd12b7be4f55",
+          "source": {
+            "repo": "tsl0922/ttyd",
+            "version": "1.7.7",
+            "release": "https://github.com/tsl0922/ttyd/releases/tag/1.7.7",
+            "name": "ttyd.x86_64",
+            "url": "https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.x86_64",
+            "sha256": "8a217c968aba172e0dbf3f34447218dc015bc4d5e59bf51db2f2cd12b7be4f55",
+            "upstream_digest": "sha256:8a217c968aba172e0dbf3f34447218dc015bc4d5e59bf51db2f2cd12b7be4f55",
+            "size": 1362040
+          },
+          "arch": "x86_64"
+        }
+      ]
+    },
+    {
+      "directory": "adguard",
+      "name": "adguard",
+      "status": "updated",
+      "previous_package_version": "2.0.2",
+      "package_version": "2.0.3",
+      "runtime_change": "0.108.0-b.69 → 1.0.3",
+      "note": "[AdGuard Home](https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.3) 官方三架构包；旧 YAML 通过新版检查及迁移",
+      "references": [
+        "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.3"
+      ],
+      "artifacts": [
+        {
+          "path": "plugins/adguard/bins/AdGuardHome-x86_64.tar.gz",
+          "sha256": "a0c599480f511178abec1fe1c05a7a7656a9772611618f1968243bd62ccabd2e",
+          "source": {
+            "repo": "AdguardTeam/AdGuardHome",
+            "version": "v1.0.3",
+            "release": "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.3",
+            "name": "AdGuardHome_linux_amd64.tar.gz",
+            "url": "https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.3/AdGuardHome_linux_amd64.tar.gz",
+            "sha256": "a0c599480f511178abec1fe1c05a7a7656a9772611618f1968243bd62ccabd2e",
+            "upstream_digest": "sha256:a0c599480f511178abec1fe1c05a7a7656a9772611618f1968243bd62ccabd2e",
+            "size": 12940616
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/adguard/bins/AdGuardHome-arm64.tar.gz",
+          "sha256": "87ccc0d235f4d6b1746ca173d4df9e6badda0a03ff91c499c4bf6d2df78cee45",
+          "source": {
+            "repo": "AdguardTeam/AdGuardHome",
+            "version": "v1.0.3",
+            "release": "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.3",
+            "name": "AdGuardHome_linux_arm64.tar.gz",
+            "url": "https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.3/AdGuardHome_linux_arm64.tar.gz",
+            "sha256": "87ccc0d235f4d6b1746ca173d4df9e6badda0a03ff91c499c4bf6d2df78cee45",
+            "upstream_digest": "sha256:87ccc0d235f4d6b1746ca173d4df9e6badda0a03ff91c499c4bf6d2df78cee45",
+            "size": 11733598
+          },
+          "arch": "arm64"
+        },
+        {
+          "path": "plugins/adguard/bins/AdGuardHome-mipsle.tar.gz",
+          "sha256": "e416e42821aa23419a8df83c39d63cd75688aaa7b9b5853ed8a3b62431b57bbd",
+          "source": {
+            "repo": "AdguardTeam/AdGuardHome",
+            "version": "v1.0.3",
+            "release": "https://github.com/AdguardTeam/AdGuardHome/releases/tag/v1.0.3",
+            "name": "AdGuardHome_linux_mipsle_softfloat.tar.gz",
+            "url": "https://github.com/AdguardTeam/AdGuardHome/releases/download/v1.0.3/AdGuardHome_linux_mipsle_softfloat.tar.gz",
+            "sha256": "e416e42821aa23419a8df83c39d63cd75688aaa7b9b5853ed8a3b62431b57bbd",
+            "upstream_digest": "sha256:e416e42821aa23419a8df83c39d63cd75688aaa7b9b5853ed8a3b62431b57bbd",
+            "size": 11902770
+          },
+          "arch": "mipsle",
+          "float_abi": "soft-float (official build, ELF/build-info check or QEMU 24Kc smoke test)"
+        }
+      ]
+    },
+    {
+      "directory": "alist",
+      "name": "alist",
+      "status": "updated",
+      "previous_package_version": "2.0.0",
+      "package_version": "2.0.1",
+      "runtime_change": "原开发构建 → 3.70.0",
+      "note": "[AList](https://github.com/AlistGo/alist/releases/tag/v3.70.0)；x86_64/arm64 使用官方 musl 静态包，MIPS 从相同标签构建软浮点版，保留数据目录",
+      "references": [
+        "https://github.com/AlistGo/alist/releases/tag/v3.70.0"
+      ],
+      "artifacts": [
+        {
+          "path": "plugins/alist/bins/alist-x86_64.tar.gz",
+          "sha256": "f19266d64aefbe2079fe1e22f65a1edc04363bdaeb80ac77f73cb4994e20bb5b",
+          "source": {
+            "repo": "AlistGo/alist",
+            "version": "v3.70.0",
+            "release": "https://github.com/AlistGo/alist/releases/tag/v3.70.0",
+            "name": "alist-linux-musl-amd64.tar.gz",
+            "url": "https://github.com/AlistGo/alist/releases/download/v3.70.0/alist-linux-musl-amd64.tar.gz",
+            "sha256": "f19266d64aefbe2079fe1e22f65a1edc04363bdaeb80ac77f73cb4994e20bb5b",
+            "upstream_digest": "sha256:f19266d64aefbe2079fe1e22f65a1edc04363bdaeb80ac77f73cb4994e20bb5b",
+            "size": 45397179
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/alist/bins/alist-arm64.tar.gz",
+          "sha256": "9581875a276f85f562134696ebe716daa8649203876563b1e8995aa56f62d11f",
+          "source": {
+            "repo": "AlistGo/alist",
+            "version": "v3.70.0",
+            "release": "https://github.com/AlistGo/alist/releases/tag/v3.70.0",
+            "name": "alist-linux-musl-arm64.tar.gz",
+            "url": "https://github.com/AlistGo/alist/releases/download/v3.70.0/alist-linux-musl-arm64.tar.gz",
+            "sha256": "9581875a276f85f562134696ebe716daa8649203876563b1e8995aa56f62d11f",
+            "upstream_digest": "sha256:9581875a276f85f562134696ebe716daa8649203876563b1e8995aa56f62d11f",
+            "size": 42585178
+          },
+          "arch": "arm64"
+        },
+        {
+          "path": "plugins/alist/bins/alist-mipsle.tar.gz",
+          "sha256": "67d6cf2b9e699574b1c3e65a57dfb53fb7eae0902ed265fa318e90e608343d84",
+          "source": {
+            "url": "https://github.com/AlistGo/alist/tree/719a4931ff6e271383a7d3cbf220f2001f1932dd",
+            "version": "v3.70.0",
+            "commit": "719a4931ff6e271383a7d3cbf220f2001f1932dd",
+            "build": "Static MIPS soft-float build with jsoniter and CGO; see docs/upstream-versions.md",
+            "go": {
+              "version": "1.26.12",
+              "url": "https://go.dev/dl/go1.26.12.linux-amd64.tar.gz",
+              "sha256": "625e6b3f7170876645a980a9c5813c1bba8b3182ba2d06f002b8dcbb599b9f1f"
+            },
+            "toolchain": {
+              "url": "https://github.com/OpenListTeam/musl-compilers/releases/download/2025-06-12/mipsel-linux-muslsf-cross.tgz",
+              "sha256": "a61c3bbf9fbb0be80fe2abdb4ea8b6f5afdf664b5b4104a3784a326270905216"
+            },
+            "frontend": {
+              "version": "3.70.0",
+              "url": "https://github.com/AlistGo/alist-web/releases/download/3.70.0/dist.tar.gz",
+              "sha256": "cf074b8abe5c63e2a4bc8ec516f7033f89fce525e72e707eb3e03fa4b40de8a6"
+            },
+            "dependencies": "Pinned by upstream go.mod/go.sum; checksum verification enabled"
+          },
+          "arch": "mipsle",
+          "float_abi": "soft-float (official build, ELF/build-info check or QEMU 24Kc smoke test)"
+        },
+        {
+          "path": "plugins/alist/bin/licenses/LICENSE.AList",
+          "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef",
+          "source": {
+            "url": "https://github.com/AlistGo/alist/tree/719a4931ff6e271383a7d3cbf220f2001f1932dd",
+            "version": "v3.70.0"
+          }
+        }
+      ]
+    },
+    {
+      "directory": "clash",
+      "name": "clash",
+      "status": "updated",
+      "previous_package_version": "2.1.1",
+      "package_version": "2.2.0",
+      "runtime_change": "ShellCrash 1.9.2beta3 → 1.9.4；Mihomo 1.19.3 → 1.19.36",
+      "note": "[ShellCrash](https://github.com/juewuy/ShellCrash/releases/tag/1.9.4)、[Mihomo](https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36)、ttyd 1.7.7；保留配置升级，备份并迁移旧开关值",
+      "references": [
+        "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+        "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36"
+      ],
+      "artifacts": [
+        {
+          "path": "plugins/clash/bins/ttyd-x86_64",
+          "sha256": "8a217c968aba172e0dbf3f34447218dc015bc4d5e59bf51db2f2cd12b7be4f55",
+          "source": {
+            "repo": "tsl0922/ttyd",
+            "version": "1.7.7",
+            "release": "https://github.com/tsl0922/ttyd/releases/tag/1.7.7",
+            "name": "ttyd.x86_64",
+            "url": "https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.x86_64",
+            "sha256": "8a217c968aba172e0dbf3f34447218dc015bc4d5e59bf51db2f2cd12b7be4f55",
+            "upstream_digest": "sha256:8a217c968aba172e0dbf3f34447218dc015bc4d5e59bf51db2f2cd12b7be4f55",
+            "size": 1362040
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/clash/bins/CrashCore-x86_64.tar.gz",
+          "sha256": "470dbe0a9d3c4ee1522117b74410a639449a8be2fe12de1f63144bfe270de106",
+          "source": {
+            "repo": "MetaCubeX/mihomo",
+            "version": "v1.19.36",
+            "release": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36",
+            "name": "mihomo-linux-amd64-compatible-v1.19.36.gz",
+            "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-compatible-v1.19.36.gz",
+            "sha256": "fd5dffb1d8b3a9428fc63b42dc31c7620165cb46a76e0fe313eb1d41ef4d0f69",
+            "upstream_digest": "sha256:fd5dffb1d8b3a9428fc63b42dc31c7620165cb46a76e0fe313eb1d41ef4d0f69",
+            "size": 25160087
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/clash/bins/ttyd-arm64",
+          "sha256": "b38acadd89d1d396a0f5649aa52c539edbad07f4bc7348b27b4f4b7219dd4165",
+          "source": {
+            "repo": "tsl0922/ttyd",
+            "version": "1.7.7",
+            "release": "https://github.com/tsl0922/ttyd/releases/tag/1.7.7",
+            "name": "ttyd.aarch64",
+            "url": "https://github.com/tsl0922/ttyd/releases/download/1.7.7/ttyd.aarch64",
+            "sha256": "b38acadd89d1d396a0f5649aa52c539edbad07f4bc7348b27b4f4b7219dd4165",
+            "upstream_digest": "sha256:b38acadd89d1d396a0f5649aa52c539edbad07f4bc7348b27b4f4b7219dd4165",
+            "size": 1370112
+          },
+          "arch": "arm64"
+        },
+        {
+          "path": "plugins/clash/bins/CrashCore-arm64.tar.gz",
+          "sha256": "654c50f134dbec3dcddd3f599a9b0fc7002ef08ba0d44196692cb85d975f6714",
+          "source": {
+            "repo": "MetaCubeX/mihomo",
+            "version": "v1.19.36",
+            "release": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36",
+            "name": "mihomo-linux-arm64-v1.19.36.gz",
+            "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-arm64-v1.19.36.gz",
+            "sha256": "8ded8c0519e8c10cecdc0e41f1317e798c47947f7337c91a562600ab3ce60925",
+            "upstream_digest": "sha256:8ded8c0519e8c10cecdc0e41f1317e798c47947f7337c91a562600ab3ce60925",
+            "size": 22864950
+          },
+          "arch": "arm64"
+        },
+        {
+          "path": "plugins/clash/bins/ttyd-mipsle",
+          "sha256": "b33912ce4c618956e30b394f673a98f4bc8024d8014c0381f22b8630467a07c8",
+          "source": {
+            "url": "https://github.com/baby666666/plugins/blob/5f53c32c5a3404d0e35cae6fdf97619b19afa6b6/plugins/clash/bins/ttyd-mipsle",
+            "version": "1.7.7-40e79c7",
+            "note": "Preserved existing soft-float build; official ttyd.mipsel requires hard-float."
+          },
+          "arch": "mipsle",
+          "float_abi": "soft-float (official build, ELF/build-info check or QEMU 24Kc smoke test)"
+        },
+        {
+          "path": "plugins/clash/bins/CrashCore-mipsle.tar.gz",
+          "sha256": "c3c5e069b223ed137e27582b50ddd8597d3d75857c2fe06a808b98f30006e7b1",
+          "source": {
+            "repo": "MetaCubeX/mihomo",
+            "version": "v1.19.36",
+            "release": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36",
+            "name": "mihomo-linux-mipsle-softfloat-v1.19.36.gz",
+            "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-mipsle-softfloat-v1.19.36.gz",
+            "sha256": "9f3675475ad3db8241ba05d505e47bbcf2ef7bc2548c9eb791bdcb9a8c5520af",
+            "upstream_digest": "sha256:9f3675475ad3db8241ba05d505e47bbcf2ef7bc2548c9eb791bdcb9a8c5520af",
+            "size": 22430032
+          },
+          "arch": "mipsle",
+          "float_abi": "soft-float (official build, ELF/build-info check or QEMU 24Kc smoke test)"
+        },
+        {
+          "path": "plugins/clash/bin/libs/README.md",
+          "sha256": "8cff5f24b721a7be1b54874fc0f96816070e186fa6574cc170e1fed0b59a830f",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/libs/check_autostart.sh",
+          "sha256": "bbb4680df3bd5a8606a9e8b0cb1fc7962e42bfb9e48d70700a55ef07aaa58903",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/check_cmd.sh",
+          "sha256": "20eca4e1b3ce0275c2d1ddf27f08f5342d4ad6a7ca31ac1fa02f4c17a1ecfc0a",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/check_cpucore.sh",
+          "sha256": "b58126252a2c48cb7306137b872bf05a0f83b36c73686de963b63362403b2986",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/check_dir_avail.sh",
+          "sha256": "0e2c7af543eb8797f5265423f886b514b5c731c30b1034bfb5b20d2aa67982c3",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/check_target.sh",
+          "sha256": "077e21b70b7b2fd41467d4205d9fee743f00227f09d351697684d7963caa3609",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/compare.sh",
+          "sha256": "caa840969b65cf5fa67068fe62a7d78ff2b08447a664f237fbbc76f5d5a25584",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/libs/core_tools.sh",
+          "sha256": "0d062961d701229f143a7068deeeaca3f702798a56bdc1b458c1a51b0ac61f9d",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/gen_base64.sh",
+          "sha256": "8c11234b35b93cc225d05ae3e871d2080bb42f1de67ed12edef3321afc096c5f",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/libs/get_config.sh",
+          "sha256": "a13b525280676985bf5845159cb7992913d83f1212e618146bf4e42a316a7449",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/get_ecsip.sh",
+          "sha256": "34b660acb5137a6c53e27cf38056eba0ff9130e26981758e30e25e0276f61fbe",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/logger.sh",
+          "sha256": "41712136078cede5b61914ed5d4028680326fa298b853255fff4b42ed911dc85",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/libs/meta_listeners.sh",
+          "sha256": "3249faced6f44154b572ad024a12a6add9d80db0ee9a31c16f27df8829f9d6de",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/libs/sb_endpoints.sh",
+          "sha256": "12d845b8b725de73c35c881e10b3ecf1b35ca11f1b77dc162aadf9f012b32424",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/sb_inbounds.sh",
+          "sha256": "5d70e8b8e520ac657f7cc0e1d568a0c8d9ba15ad53f7393673daeb7f01a5a048",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/set_config.sh",
+          "sha256": "6f1974a6525fb01425140e9bcaa2c4f63bf881dc94babe03cc8524042d3921e5",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/libs/set_cron.sh",
+          "sha256": "e6d6c2f7003c1879cdbbbf7433b4e7e42856dab3f2c8625514d65f0aefd10bc3",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/set_profile.sh",
+          "sha256": "b717a38444a86653a4a6b2849f7c7b64d332423a61a5a6ce4f365c4e5f3c4de7",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/libs/set_proxy.sh",
+          "sha256": "a67b810253fc431cf3e749afeafc8f0e7c98cede7838442484566542269dbb5a",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/libs/start_wait.sh",
+          "sha256": "5ce3e7849b861f5c9a3cce04b63e615844937d85b89ed0008b218dae20be3e35",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/urlencode.sh",
+          "sha256": "a70660b1ab249dc694c25e685a59a8c7fa1e23425f8c1aac6f3abce9184ee0ac",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/libs/web_get.sh",
+          "sha256": "3b0cd974772272731f41b296eec75ee4295ded8778b654b1f5a47572087b8047",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/libs/web_get_bin.sh",
+          "sha256": "60c6e279832314fa6f6548c49a72ff596ab62d0f740d83770911242d44898c39",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/libs/web_get_lite.sh",
+          "sha256": "9dbab8a380dc97bc55f85ad923d3bbe019f387d010506c26b2838f72d19c2b52",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/web_json.sh",
+          "sha256": "eed459538e59287ec9dc2b5f71d215f071acd8a0f7be5d23c280b1692a10bb79",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/web_restore.sh",
+          "sha256": "37e90a6b60923d6a511063b4b88eb9bb589dc1e60e81d336014176ca2a43ac09",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/libs/web_save.sh",
+          "sha256": "5ca00abe8709a334ef9dc7b96917960b681180532899998f7916bdf70bee0ad3",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/menus/1_start.sh",
+          "sha256": "d6b4e27dc16bf913521fa9ca1d34e729ef432b5b7ef00a9f694adf59fd26f965",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/menus/2_settings.sh",
+          "sha256": "38ca1bda7a21e98236b7cb65fdf7690ce98fbcd1f7f99d8bad2a56e56f20bf0f",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/menus/4_setboot.sh",
+          "sha256": "091d5b4a096d0a87d41684d5426c08626f0e4beed253cbbc283b83899a2e61fe",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/menus/5_task.sh",
+          "sha256": "d42737835e832e5c91eb1639624603bf9c4dcbab713626159092615a527be0b6",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/menus/6_core_config.sh",
+          "sha256": "56fba9e390e2d88645fb55fd2bd49ea3805441b45817cfbd7e17708eec4d1705",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/menus/7_gateway.sh",
+          "sha256": "df149fffb2be3165ad8bd09c34cae5f7e0e16c1847b171c2b2ea7e731fe04b39",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/menus/8_tools.sh",
+          "sha256": "5daee7782db29adb0731eee3fbca6b1e144ba01e9c42a131a05839fe234d48a4",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/menus/9_upgrade.sh",
+          "sha256": "0231e448e6f906a74cf1f976f1407d1670e3d18e35efa0a5dde8df9bdc4391df",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/menus/README.md",
+          "sha256": "388b6968684cc595af0c39a478d72c9501c313d93c123406fef551d12b6f28be",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/menus/bot_tg.sh",
+          "sha256": "3d05d8bb2f04a07783d184ed4439c4a346672076867e0d7e2ebb4cd3cfcf4ff0",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/menus/bot_tg_bind.sh",
+          "sha256": "9756406b68dd142415fd5f49d28229471777082e7f76619fe02a58a4a5a775a4",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/menus/bot_tg_service.sh",
+          "sha256": "959ec69dc282fb7a31fcffe4c1b4e09453bec5b635b226626cab57c3bd5ca0d9",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/menus/check_port.sh",
+          "sha256": "092ec689c4ac80f89292d73c84fbac667cc71f402d5827c52133dc531c3feab2",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/menus/ddns.sh",
+          "sha256": "4142b68c5f8996abcbe17fdb8ec251055dac6d7094156bdc6bcae42517bd78ff",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/menus/dns.sh",
+          "sha256": "0a1be4f0676d8daa566c4ceee5c97940f9889ac3e542cd51aa49060e0fa6847f",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/menus/running_status.sh",
+          "sha256": "bc61cb2bc14aa08eb5c849628aa38bdcfb8a031d327c350e777c5b96a5d9ab5b",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/menus/set_crashdir.sh",
+          "sha256": "ee3cb8f72aefd878fb1ecfa6eaf03431d9a2a280d9da9df8f5f3a5581471df8b",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/menus/task_cmd.sh",
+          "sha256": "a6c5e5f0781f1c3e4ea8d2b6c757cda08418382c1cbc9129449e3e38aed56e64",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/menus/uninstall.sh",
+          "sha256": "3aa5bd4ae7198b2945db7aaaefbd3a5f73b9a20891b98c11b62e9e5422eb8894",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/README.md",
+          "sha256": "4a1ab5f4002d36715445d576ef60354e4c4c175d52a8a1dbb948dd02844a3126",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/afstart.sh",
+          "sha256": "f6cc1dac5dcbec2f8172f913aaff08f4e958ed4e71fb464b791a045ea233f4ba",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/starts/bfstart.sh",
+          "sha256": "9cdd9fb9aa55ed1840073649e331f890ef44d11e7d5149afcadc0eccbb4cc5d1",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/check_cnip.sh",
+          "sha256": "0c6cc7e39bf88a151c3bd27c54014da06daa95ce03467de24a38adc3720bab58",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/check_core.sh",
+          "sha256": "69dc96aaf8f4cf471df29408c48c92b2026639c039d33edd58e94301642bb7e6",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/check_geo.sh",
+          "sha256": "4ee99a23ebb438db527755d5ed642e691c8a35db9f2addbe7428c5ace97e4792",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/check_network.sh",
+          "sha256": "eb8448c204f12efabb5e609a9dafa90a63b5a0013ab2d030e304d7c4f0d99c97",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/clash_check.sh",
+          "sha256": "8a3100615d82cd178204c1f7e0789bb797a3b79dc777974c43d4ea0bb66d0f15",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/starts/clash_config_check.sh",
+          "sha256": "1bbc90fb2dc25d5f9634dccf24b31b40732d75480d13cacae6af3b12c776677b",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/clash_modify.sh",
+          "sha256": "4b44223421065292e7cb516637967ac570dc92f434d45985e9e2863a056a34ad",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/core_config.sh",
+          "sha256": "c0b2889c46ae488ee2d93fd71109817019e218d8b2a40fff72d0e64d7cf7b484",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/starts/core_exchange.sh",
+          "sha256": "48f3c3ee361ebed004bb1f826dae3872b95441cd125dd0d4ef621583396241ff",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/starts/fw_getlanip.sh",
+          "sha256": "a304b0c2241bd4a419dcf1ecdea6c79bf880ced505219a1844edde831e3a0a88",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/fw_iptables.sh",
+          "sha256": "2ea429bc64a7eddb4d88f12fd42bf18ed3e58cf3a54d89766e7a823be7276feb",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/fw_nftables.sh",
+          "sha256": "48f9516c20bae620be0b3775b61ecf03d4f604b61fc45f831a4e4adda296f5b3",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/starts/fw_start.sh",
+          "sha256": "46423814066c0c113e7daa1f7c7bd8f26bc269bd861ded2c5b9495eefe2e674e",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/starts/fw_stop.sh",
+          "sha256": "db46814d9532c3f12cd8d0ac481b940eb7f7943e766bfba0118a35a8ded7c97d",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/general_init.sh",
+          "sha256": "401f2320c57d9846f5670d4c3f0344ec835c0c416baa55e713ccd0f0dfe327c5",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/starts/shellcrash.openrc",
+          "sha256": "58559c014d36aa33efceccc86c6cdcbacf8cbacac41b334d151d91f7b14b1d59",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/shellcrash.procd",
+          "sha256": "1d7647ab84dece101edb1d04c0a27c5c43ca1a9a0e0181b81f668de0e1305305",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/starts/shellcrash.service",
+          "sha256": "fb63f35f06dd221917ab2a5b285693909d7e15c9bfb7e9e716ee7c384f7be3cd",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/starts/singbox_check.sh",
+          "sha256": "cdfac94e871af4b377bfceaff9c3672773277209605e348b7829f443bd8ced13",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/singbox_config_check.sh",
+          "sha256": "c2534da7bede2cf82a22b8188f5f618a5f72f87673f0153efdc807101f9da889",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/starts/singbox_modify.sh",
+          "sha256": "1773867a01f314f93535b7332aae780b1aa868ed98282e53e1451231f0821e9d",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/starts/snapshot_init.sh",
+          "sha256": "a37c90e00dda514d0c6f3b86e395d6f76a6d8ed0a63e6c93a284c3ee498359af",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/start_error.sh",
+          "sha256": "5019cef7d72a5a3e7ce73972a61e51e22ba47e96c23456af05e6d68f00d5c232",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/starts/start_legacy.sh",
+          "sha256": "9d0b93bb19e26d3fc8d8d60af8efbe44718c78ffa3b9a43868b3547c9660044c",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/starts/start_legacy_wd.sh",
+          "sha256": "1e30492179a8a49afd139820eefc0471b30187f9e6c76d54f951eb51ef8f66d5",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/init.sh",
+          "sha256": "3eccde84213076578005b1a07bb8ac8bcd59f6c99bc18722db7f046ee2609d80",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/menu.sh",
+          "sha256": "46ed551ca778f62217ef6dea665635a29e412ce7ee7865eef047132057d38b99",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/start.sh",
+          "sha256": "63a35e4a5bffaf533937d86cc5581feed1d84369c4ea3ded1340e04269a1bbc0",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/cn_ip.txt",
+          "sha256": "78eb272897a49e336a242d038bc52bd2aed106aa0b80f253f14dac6dbf417eee",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/cn_ipv6.txt",
+          "sha256": "841fbe06f3dd2a2c14bd3b2782c1cc87c4797bb067cb4793834769f2398baf9d",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/version",
+          "sha256": "7b26df251bb0848dba9167b5829512261cba79cb8b55e8932b74db519b261af5",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/configs/clash_providers.list",
+          "sha256": "ac5de82c7c8f0a13b3ca47c3b38e8284b1609ceca823aa3ec810173a813bb116",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/configs/fake_ip_filter.list",
+          "sha256": "84f98ef3535229284368df734c56114d1a3596f0107b3373607284a655b71ec7",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/configs/servers.list",
+          "sha256": "e1e3c9cfd56a1cad2f6c784f5c42770080b3c0e22c98c7be88bbedd9a3bafa03",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/configs/singbox_providers.list",
+          "sha256": "bfebc5ce9eabb3357d4b9b35f132c28663c6cafa4e4a54c701d2838575a44f57",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/task/task.list",
+          "sha256": "76cb8d96ee2cba2a59e96fd52c16447135195832998631f2bf445addf01d1255",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        },
+        {
+          "path": "plugins/clash/bin/task/task_en.list",
+          "sha256": "03b26fe6444c39c088ac1ce524416a13794c82af6f74c245d72ce49b3ab89635",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": true
+        },
+        {
+          "path": "plugins/clash/bin/task/task.sh",
+          "sha256": "a6c5e5f0781f1c3e4ea8d2b6c757cda08418382c1cbc9129449e3e38aed56e64",
+          "source": {
+            "repo": "juewuy/ShellCrash",
+            "version": "1.9.4",
+            "release": "https://github.com/juewuy/ShellCrash/releases/tag/1.9.4",
+            "name": "ShellCrash.tar.gz",
+            "url": "https://github.com/juewuy/ShellCrash/releases/download/1.9.4/ShellCrash.tar.gz",
+            "sha256": "4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "upstream_digest": "sha256:4f946031a0483ed528e266143d459075489cce6c3f8f2f4681f39ca6d7448681",
+            "size": 123627
+          },
+          "local_patch": false
+        }
+      ]
+    },
+    {
+      "directory": "ddnsgo",
+      "name": "ddnstod",
+      "status": "updated",
+      "previous_package_version": "2.0.0",
+      "package_version": "2.0.1",
+      "runtime_change": "3.0.2 → 4.2.9",
+      "note": "[发布方包定义](https://github.com/linkease/nas-packages/tree/master/network/services/ddnsto)及 Koolcenter 官方包；修正打包目标路径，保留 ddwebdav 和 token",
+      "references": [
+        "https://github.com/linkease/nas-packages/tree/master/network/services/ddnsto"
+      ],
+      "artifacts": [
+        {
+          "path": "plugins/ddnsgo/bins/ddnstod-x86_64",
+          "sha256": "f37bbf799eb5bb07278468ee95cb0afa7a45cf579d7c8dbbd236a804e36c3cf2",
+          "source": {
+            "name": "ddnsto-standard-4.2.9.tar.gz",
+            "url": "https://fw0.koolcenter.com/binary/ddnsto/linux-binary/ddnsto-standard-4.2.9.tar.gz",
+            "sha256": "fccde60849f3eb78d51dce2716ae3d886088a057bee5abef9176fd59fc159a95",
+            "upstream_digest": "sha256:fccde60849f3eb78d51dce2716ae3d886088a057bee5abef9176fd59fc159a95",
+            "version": "4.2.9"
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/ddnsgo/bins/ddnstod-arm64",
+          "sha256": "5ef11827a5837c3141dee288cfcc32c2456210558ba76f5c8b5a849e91fe4df0",
+          "source": {
+            "name": "ddnsto-standard-4.2.9.tar.gz",
+            "url": "https://fw0.koolcenter.com/binary/ddnsto/linux-binary/ddnsto-standard-4.2.9.tar.gz",
+            "sha256": "fccde60849f3eb78d51dce2716ae3d886088a057bee5abef9176fd59fc159a95",
+            "upstream_digest": "sha256:fccde60849f3eb78d51dce2716ae3d886088a057bee5abef9176fd59fc159a95",
+            "version": "4.2.9"
+          },
+          "arch": "arm64"
+        },
+        {
+          "path": "plugins/ddnsgo/bins/ddnstod-mipsle",
+          "sha256": "8d40f8fbaf201edcdac4a517c975d8bc1217a0b61f94a7b19ce8dd0f357801ee",
+          "source": {
+            "name": "ddnsto-standard-4.2.9.tar.gz",
+            "url": "https://fw0.koolcenter.com/binary/ddnsto/linux-binary/ddnsto-standard-4.2.9.tar.gz",
+            "sha256": "fccde60849f3eb78d51dce2716ae3d886088a057bee5abef9176fd59fc159a95",
+            "upstream_digest": "sha256:fccde60849f3eb78d51dce2716ae3d886088a057bee5abef9176fd59fc159a95",
+            "version": "4.2.9"
+          },
+          "arch": "mipsle",
+          "float_abi": "soft-float (official build, ELF/build-info check or QEMU 24Kc smoke test)"
+        }
+      ]
+    },
+    {
+      "directory": "docker",
+      "name": "docker",
+      "status": "retained",
+      "previous_package_version": "1.1.22",
+      "package_version": "1.1.22",
+      "runtime_change": "保持 18.09.9",
+      "note": "[Docker 静态包](https://download.docker.com/linux/static/stable/)已有 29.10.2；现有启动器使用旧 shim、overlay2 参数和 API。缺少目标固件内核及容器迁移验证，保留原配套版本，不能称为最新兼容版",
+      "references": [
+        "https://download.docker.com/linux/static/stable/"
+      ],
+      "artifacts": []
+    },
+    {
+      "directory": "frpc",
+      "name": "frpc",
+      "status": "updated",
+      "previous_package_version": "1.2.0",
+      "package_version": "1.2.1",
+      "runtime_change": "0.62.1 → 0.72.1",
+      "note": "[FRP](https://github.com/fatedier/frp/releases/tag/v0.72.1)；旧 INI 示例通过新版 verify",
+      "references": [
+        "https://github.com/fatedier/frp/releases/tag/v0.72.1"
+      ],
+      "artifacts": [
+        {
+          "path": "plugins/frpc/bins/frpc-x86_64",
+          "sha256": "ff9b49e525437cd048a449eeb05cceef0e0242048772ce264d96aa71c7049542",
+          "source": {
+            "repo": "fatedier/frp",
+            "version": "v0.72.1",
+            "release": "https://github.com/fatedier/frp/releases/tag/v0.72.1",
+            "name": "frp_0.72.1_linux_amd64.tar.gz",
+            "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_amd64.tar.gz",
+            "sha256": "2cd1ea94ad059d457d52a74a5346fa7807ed196187405e834f5547df20ee4394",
+            "upstream_digest": "sha256:2cd1ea94ad059d457d52a74a5346fa7807ed196187405e834f5547df20ee4394",
+            "size": 14564462
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/frpc/bins/frpc-arm64",
+          "sha256": "2c191a30884ff935a076814e2948b5684d33cdcf0f5d8f5d826b6468c24adb35",
+          "source": {
+            "repo": "fatedier/frp",
+            "version": "v0.72.1",
+            "release": "https://github.com/fatedier/frp/releases/tag/v0.72.1",
+            "name": "frp_0.72.1_linux_arm64.tar.gz",
+            "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_arm64.tar.gz",
+            "sha256": "3e871c34999cc25a20078fe3ccd3e58c6bdd339abe7a07320c5431cb08f0ce2d",
+            "upstream_digest": "sha256:3e871c34999cc25a20078fe3ccd3e58c6bdd339abe7a07320c5431cb08f0ce2d",
+            "size": 12931461
+          },
+          "arch": "arm64"
+        },
+        {
+          "path": "plugins/frpc/bins/frpc-mipsle",
+          "sha256": "76853d20b823bfa5ed136ffa5f1f5e639f13c7e6b3e033596c8bd099a224f351",
+          "source": {
+            "repo": "fatedier/frp",
+            "version": "v0.72.1",
+            "release": "https://github.com/fatedier/frp/releases/tag/v0.72.1",
+            "name": "frp_0.72.1_linux_mipsle.tar.gz",
+            "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_mipsle.tar.gz",
+            "sha256": "9633b3d3ba19b3af62315d722ffbd27d0b8284e6fc83c7c5b19676784379d716",
+            "upstream_digest": "sha256:9633b3d3ba19b3af62315d722ffbd27d0b8284e6fc83c7c5b19676784379d716",
+            "size": 12965595
+          },
+          "arch": "mipsle",
+          "float_abi": "soft-float (official build, ELF/build-info check or QEMU 24Kc smoke test)"
+        }
+      ]
+    },
+    {
+      "directory": "frps",
+      "name": "frps",
+      "status": "updated",
+      "previous_package_version": "1.2.0",
+      "package_version": "1.2.1",
+      "runtime_change": "0.62.1 → 0.72.1",
+      "note": "同上；修复默认 INI 键、无效变量赋值和日志输出路径",
+      "references": [],
+      "artifacts": [
+        {
+          "path": "plugins/frps/bins/frps-x86_64",
+          "sha256": "4425ffb87f83df852340b1f8857415d9e9cbbd130770982852440e9193b791bd",
+          "source": {
+            "repo": "fatedier/frp",
+            "version": "v0.72.1",
+            "release": "https://github.com/fatedier/frp/releases/tag/v0.72.1",
+            "name": "frp_0.72.1_linux_amd64.tar.gz",
+            "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_amd64.tar.gz",
+            "sha256": "2cd1ea94ad059d457d52a74a5346fa7807ed196187405e834f5547df20ee4394",
+            "upstream_digest": "sha256:2cd1ea94ad059d457d52a74a5346fa7807ed196187405e834f5547df20ee4394",
+            "size": 14564462
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/frps/bins/frps-arm64",
+          "sha256": "2bec3205d526e5f42f6cbce055c9803ce1f89cdf1463ab616043cbe82cbb5db7",
+          "source": {
+            "repo": "fatedier/frp",
+            "version": "v0.72.1",
+            "release": "https://github.com/fatedier/frp/releases/tag/v0.72.1",
+            "name": "frp_0.72.1_linux_arm64.tar.gz",
+            "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_arm64.tar.gz",
+            "sha256": "3e871c34999cc25a20078fe3ccd3e58c6bdd339abe7a07320c5431cb08f0ce2d",
+            "upstream_digest": "sha256:3e871c34999cc25a20078fe3ccd3e58c6bdd339abe7a07320c5431cb08f0ce2d",
+            "size": 12931461
+          },
+          "arch": "arm64"
+        },
+        {
+          "path": "plugins/frps/bins/frps-mipsle",
+          "sha256": "e9661b3324cc36d130eea98e0d19314ce5b48d2553574254d2659417d80a6871",
+          "source": {
+            "repo": "fatedier/frp",
+            "version": "v0.72.1",
+            "release": "https://github.com/fatedier/frp/releases/tag/v0.72.1",
+            "name": "frp_0.72.1_linux_mipsle.tar.gz",
+            "url": "https://github.com/fatedier/frp/releases/download/v0.72.1/frp_0.72.1_linux_mipsle.tar.gz",
+            "sha256": "9633b3d3ba19b3af62315d722ffbd27d0b8284e6fc83c7c5b19676784379d716",
+            "upstream_digest": "sha256:9633b3d3ba19b3af62315d722ffbd27d0b8284e6fc83c7c5b19676784379d716",
+            "size": 12965595
+          },
+          "arch": "mipsle",
+          "float_abi": "soft-float (official build, ELF/build-info check or QEMU 24Kc smoke test)"
+        }
+      ]
+    },
+    {
+      "directory": "gecoos",
+      "name": "gecoos",
+      "status": "retained",
+      "previous_package_version": "2.0.1",
+      "package_version": "2.0.1",
+      "runtime_change": "保持 V2.2_202509121818",
+      "note": "[官方站点](https://www.gecoos.com/)核对时返回 503，无法确认更高兼容包，不替换现有程序",
+      "references": [
+        "https://www.gecoos.com/"
+      ],
+      "artifacts": []
+    },
+    {
+      "directory": "linkease",
+      "name": "linkease",
+      "status": "updated",
+      "previous_package_version": "1.1.9",
+      "package_version": "1.1.10",
+      "runtime_change": "1.6.7 → 1.7.7；公共工具 1.7.6",
+      "note": "[官方运行时](https://github.com/istoreos/istoreos-app-hub/releases/tag/linkease-runtime-v1.7.7)；公共工具校验后内容与原包一致；修复启动时程序目录处理，保留运行数据",
+      "references": [
+        "https://github.com/istoreos/istoreos-app-hub/releases/tag/linkease-runtime-v1.7.7"
+      ],
+      "artifacts": [
+        {
+          "path": "plugins/linkease/bin/linkease",
+          "sha256": "33aede3fb47306de86a284186a97c4f8f619f59392392966be9c7f648ec3f22c",
+          "source": {
+            "name": "linkease-bin-1.7.7-linux-x86_64.tar.gz",
+            "url": "https://github.com/istoreos/istoreos-app-hub/releases/download/linkease-runtime-v1.7.7/linkease-bin-1.7.7-linux-x86_64.tar.gz",
+            "sha256": "0f56ffca8039c268929c6f1a1032f023cb38bc9b47873b9e9f8304f90edaa7ae",
+            "upstream_digest": "sha256:0f56ffca8039c268929c6f1a1032f023cb38bc9b47873b9e9f8304f90edaa7ae",
+            "version": "1.7.7"
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/linkease/bin/heif-converter",
+          "sha256": "a1644fc2c83434df9f349a929abc6f35236b97cb6eada1d57166ffecf08c7218",
+          "source": {
+            "name": "linkease-common-bin-1.7.6-linux-x86_64.tar.gz",
+            "url": "https://github.com/istoreos/istoreos-app-hub/releases/download/linkease-runtime-v1.7.6/linkease-common-bin-1.7.6-linux-x86_64.tar.gz",
+            "sha256": "608806ab0b2983c3abb9c55783673d74533fd56783327354faa246192909a78c",
+            "upstream_digest": "sha256:608806ab0b2983c3abb9c55783673d74533fd56783327354faa246192909a78c",
+            "version": "1.7.6"
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/linkease/bin/linkease-media",
+          "sha256": "b6374d692deb8d24eed5f12d7ddf0666fbdacdf7d5a6231d6ec260f91c5a172e",
+          "source": {
+            "name": "linkease-common-bin-1.7.6-linux-x86_64.tar.gz",
+            "url": "https://github.com/istoreos/istoreos-app-hub/releases/download/linkease-runtime-v1.7.6/linkease-common-bin-1.7.6-linux-x86_64.tar.gz",
+            "sha256": "608806ab0b2983c3abb9c55783673d74533fd56783327354faa246192909a78c",
+            "upstream_digest": "sha256:608806ab0b2983c3abb9c55783673d74533fd56783327354faa246192909a78c",
+            "version": "1.7.6"
+          },
+          "arch": "x86_64"
+        }
+      ]
+    },
+    {
+      "directory": "lucky",
+      "name": "lucky",
+      "status": "updated",
+      "previous_package_version": "2.0.0",
+      "package_version": "2.0.1",
+      "runtime_change": "2.17.6 → 3.5.0",
+      "note": "[Lucky](https://github.com/gdy666/lucky/releases/tag/v3.5.0) 万吉版；沿用 `-cd` 配置目录，MIPS 选择软浮点",
+      "references": [
+        "https://github.com/gdy666/lucky/releases/tag/v3.5.0"
+      ],
+      "artifacts": [
+        {
+          "path": "plugins/lucky/bins/lucky-x86_64",
+          "sha256": "9ea5cbc2d5435ebbffb73f8d5f8ceb044a55ce00f284606e3fb8ec359a58a20a",
+          "source": {
+            "repo": "gdy666/lucky",
+            "version": "v3.5.0",
+            "release": "https://github.com/gdy666/lucky/releases/tag/v3.5.0",
+            "name": "lucky_3.5.0_Linux_x86_64_wanji.tar.gz",
+            "url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_x86_64_wanji.tar.gz",
+            "sha256": "30b3a6ee4b7e33f7c6185d5be3c53ff044e6d9253e5bd1df44b66900ce10024b",
+            "upstream_digest": "sha256:30b3a6ee4b7e33f7c6185d5be3c53ff044e6d9253e5bd1df44b66900ce10024b",
+            "size": 28406239
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/lucky/bins/lucky-arm64",
+          "sha256": "306888f5dc2adc4dab78481f5beb64e28808036a07860bb136d45cf889d95df4",
+          "source": {
+            "repo": "gdy666/lucky",
+            "version": "v3.5.0",
+            "release": "https://github.com/gdy666/lucky/releases/tag/v3.5.0",
+            "name": "lucky_3.5.0_Linux_arm64_wanji.tar.gz",
+            "url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_arm64_wanji.tar.gz",
+            "sha256": "f2715cf9e845b3220c46232bd25cf52af2603fdf7c0bebbae350e9cae23d81f6",
+            "upstream_digest": "sha256:f2715cf9e845b3220c46232bd25cf52af2603fdf7c0bebbae350e9cae23d81f6",
+            "size": 24200314
+          },
+          "arch": "arm64"
+        },
+        {
+          "path": "plugins/lucky/bins/lucky-mipsle",
+          "sha256": "675c47dceeb9891576f4b8edbea491f79548b682632eebf653f3db4d0e29535a",
+          "source": {
+            "repo": "gdy666/lucky",
+            "version": "v3.5.0",
+            "release": "https://github.com/gdy666/lucky/releases/tag/v3.5.0",
+            "name": "lucky_3.5.0_Linux_mipsle_softfloat_wanji.tar.gz",
+            "url": "https://github.com/gdy666/lucky/releases/download/v3.5.0/lucky_3.5.0_Linux_mipsle_softfloat_wanji.tar.gz",
+            "sha256": "a03877f978574d3e9203d20f2dc59023326b1b0994db6632ee37746f4d1451d8",
+            "upstream_digest": "sha256:a03877f978574d3e9203d20f2dc59023326b1b0994db6632ee37746f4d1451d8",
+            "size": 23620523
+          },
+          "arch": "mipsle",
+          "float_abi": "soft-float (official build, ELF/build-info check or QEMU 24Kc smoke test)"
+        }
+      ]
+    },
+    {
+      "directory": "mds",
+      "name": "msd_lite",
+      "status": "retained",
+      "previous_package_version": "2.0.0",
+      "package_version": "2.0.0",
+      "runtime_change": "保持 msd_lite 1.11.0",
+      "note": "[msd_lite](https://github.com/rozhuk-im/msd_lite) 当前源码仍标记 1.11.0，无新的正式发布；保留针对固件 uClibc 的原构建",
+      "references": [
+        "https://github.com/rozhuk-im/msd_lite"
+      ],
+      "artifacts": []
+    },
+    {
+      "directory": "npc",
+      "name": "npc",
+      "status": "retained",
+      "previous_package_version": "1.1.9",
+      "package_version": "1.1.9",
+      "runtime_change": "0.26.10",
+      "note": "已为原项目 [NPS 最新发布](https://github.com/ehang-io/nps/releases/tag/v0.26.10)，未切换第三方分支",
+      "references": [
+        "https://github.com/ehang-io/nps/releases/tag/v0.26.10"
+      ],
+      "artifacts": []
+    },
+    {
+      "directory": "nps",
+      "name": "nps",
+      "status": "retained",
+      "previous_package_version": "1.2.0",
+      "package_version": "1.2.0",
+      "runtime_change": "0.26.10",
+      "note": "同上",
+      "references": [],
+      "artifacts": []
+    },
+    {
+      "directory": "openp2p",
+      "name": "openp2p",
+      "status": "retained",
+      "previous_package_version": "3.25.11.1",
+      "package_version": "3.25.11.1",
+      "runtime_change": "3.25.11",
+      "note": "已为 [OpenP2P 最新发布](https://github.com/openp2p-cn/openp2p/releases/tag/v3.25.11)，保留仓库现有安装修复",
+      "references": [
+        "https://github.com/openp2p-cn/openp2p/releases/tag/v3.25.11"
+      ],
+      "artifacts": []
+    },
+    {
+      "directory": "pppoe-scan",
+      "name": "pppoe_scan",
+      "status": "updated",
+      "previous_package_version": "1.0.0",
+      "package_version": "1.0.1",
+      "runtime_change": "2.5.3-dev → 2.5.5",
+      "note": "[ppp](https://github.com/ppp-project/ppp/tree/v2.5.5) 的 discovery 工具，x86_64 静态构建，保留现有命令行参数",
+      "references": [
+        "https://github.com/ppp-project/ppp/tree/v2.5.5"
+      ],
+      "artifacts": [
+        {
+          "path": "plugins/pppoe-scan/bin/pppoe-discovery",
+          "sha256": "31bda7e046129c3f5673c024abcac22cd3f5b690a7911e6e4d5bf7592909fe3a",
+          "source": {
+            "url": "https://github.com/ppp-project/ppp/tree/4dc474cacfa045d1ee1b10c388d8c864e3ed3b30",
+            "version": "2.5.5",
+            "commit": "4dc474cacfa045d1ee1b10c388d8c864e3ed3b30",
+            "build": "See docs/upstream-versions.md for standalone discovery build flags"
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/pppoe-scan/bin/licenses/LICENSE.BSD",
+          "sha256": "5d588eb3b157d52112afea935c88a7ff9efddc1e2d95a42c25d3b96ad9055008",
+          "source": {
+            "url": "https://github.com/ppp-project/ppp/tree/4dc474cacfa045d1ee1b10c388d8c864e3ed3b30",
+            "version": "2.5.5",
+            "commit": "4dc474cacfa045d1ee1b10c388d8c864e3ed3b30",
+            "build": "See docs/upstream-versions.md for standalone discovery build flags"
+          }
+        },
+        {
+          "path": "plugins/pppoe-scan/bin/licenses/LICENSE.GPL-2",
+          "sha256": "8177f97513213526df2cf6184d8ff986c675afb514d4e68a404010521b880643",
+          "source": {
+            "url": "https://github.com/ppp-project/ppp/tree/4dc474cacfa045d1ee1b10c388d8c864e3ed3b30",
+            "version": "2.5.5",
+            "commit": "4dc474cacfa045d1ee1b10c388d8c864e3ed3b30",
+            "build": "See docs/upstream-versions.md for standalone discovery build flags"
+          }
+        }
+      ]
+    },
+    {
+      "directory": "smartdns",
+      "name": "smartdns",
+      "status": "updated",
+      "previous_package_version": "2.0.0",
+      "package_version": "2.0.1",
+      "runtime_change": "1.2023.08.11 → Release48.5",
+      "note": "[SmartDNS](https://github.com/pymumu/smartdns/releases/tag/Release48.5)；x86_64/arm64 用官方包，MIPS 从相同标签构建软浮点版本，避免官方硬浮点包改变原设备 ABI",
+      "references": [
+        "https://github.com/pymumu/smartdns/releases/tag/Release48.5"
+      ],
+      "artifacts": [
+        {
+          "path": "plugins/smartdns/bins/smartdns-x86_64",
+          "sha256": "a12dc36b7e1f32cfc46e003ab559ee4957a5a4b01b735ce552ad297690eeb2b9",
+          "source": {
+            "repo": "pymumu/smartdns",
+            "version": "Release48.5",
+            "release": "https://github.com/pymumu/smartdns/releases/tag/Release48.5",
+            "name": "smartdns-x86_64",
+            "url": "https://github.com/pymumu/smartdns/releases/download/Release48.5/smartdns-x86_64",
+            "sha256": "a12dc36b7e1f32cfc46e003ab559ee4957a5a4b01b735ce552ad297690eeb2b9",
+            "upstream_digest": "sha256:a12dc36b7e1f32cfc46e003ab559ee4957a5a4b01b735ce552ad297690eeb2b9",
+            "size": 6035448
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/smartdns/bins/smartdns-arm64",
+          "sha256": "024f8c876ad2519f14e032168efa88516a0937fb9f4d96783c7192ef08564668",
+          "source": {
+            "repo": "pymumu/smartdns",
+            "version": "Release48.5",
+            "release": "https://github.com/pymumu/smartdns/releases/tag/Release48.5",
+            "name": "smartdns-aarch64",
+            "url": "https://github.com/pymumu/smartdns/releases/download/Release48.5/smartdns-aarch64",
+            "sha256": "024f8c876ad2519f14e032168efa88516a0937fb9f4d96783c7192ef08564668",
+            "upstream_digest": "sha256:024f8c876ad2519f14e032168efa88516a0937fb9f4d96783c7192ef08564668",
+            "size": 5306200
+          },
+          "arch": "arm64"
+        },
+        {
+          "path": "plugins/smartdns/bins/smartdns-mipsle",
+          "sha256": "5088426aeb3f91fc304764c768f3efc48a73843f622b5119138894144141283c",
+          "source": {
+            "url": "https://github.com/pymumu/smartdns/tree/2cfe33407d6effb547759c97b775940f0407ff96",
+            "version": "Release48.5",
+            "commit": "2cfe33407d6effb547759c97b775940f0407ff96",
+            "build": "See docs/upstream-versions.md: static MIPS soft-float build",
+            "toolchain": {
+              "url": "https://github.com/OpenListTeam/musl-compilers/releases/download/2025-06-12/mipsel-linux-muslsf-cross.tgz",
+              "sha256": "a61c3bbf9fbb0be80fe2abdb4ea8b6f5afdf664b5b4104a3784a326270905216",
+              "gcc": "11.2.1 20211120"
+            },
+            "openssl": {
+              "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+              "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+              "version": "3.5.10"
+            }
+          },
+          "arch": "mipsle",
+          "float_abi": "soft-float (official build, ELF/build-info check or QEMU 24Kc smoke test)"
+        },
+        {
+          "path": "plugins/smartdns/bin/licenses/LICENSE.OpenSSL",
+          "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+          "source": {
+            "url": "https://github.com/pymumu/smartdns/tree/2cfe33407d6effb547759c97b775940f0407ff96",
+            "version": "Release48.5",
+            "commit": "2cfe33407d6effb547759c97b775940f0407ff96",
+            "build": "See docs/upstream-versions.md: static MIPS soft-float build",
+            "toolchain": {
+              "url": "https://github.com/OpenListTeam/musl-compilers/releases/download/2025-06-12/mipsel-linux-muslsf-cross.tgz",
+              "sha256": "a61c3bbf9fbb0be80fe2abdb4ea8b6f5afdf664b5b4104a3784a326270905216",
+              "gcc": "11.2.1 20211120"
+            },
+            "openssl": {
+              "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+              "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+              "version": "3.5.10"
+            }
+          }
+        },
+        {
+          "path": "plugins/smartdns/bin/licenses/LICENSE.SmartDNS",
+          "sha256": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+          "source": {
+            "url": "https://github.com/pymumu/smartdns/tree/2cfe33407d6effb547759c97b775940f0407ff96",
+            "version": "Release48.5",
+            "commit": "2cfe33407d6effb547759c97b775940f0407ff96",
+            "build": "See docs/upstream-versions.md: static MIPS soft-float build",
+            "toolchain": {
+              "url": "https://github.com/OpenListTeam/musl-compilers/releases/download/2025-06-12/mipsel-linux-muslsf-cross.tgz",
+              "sha256": "a61c3bbf9fbb0be80fe2abdb4ea8b6f5afdf664b5b4104a3784a326270905216",
+              "gcc": "11.2.1 20211120"
+            },
+            "openssl": {
+              "url": "https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz",
+              "sha256": "809c73022dfbda5dc7c6c6908cb838d59cbbace61c02f4e6b5cbf0b3c456ca03",
+              "version": "3.5.10"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "directory": "socat",
+      "name": "socat",
+      "status": "retained",
+      "previous_package_version": "1.1.9",
+      "package_version": "1.1.9",
+      "runtime_change": "使用固件提供的 socat",
+      "note": "插件未捆绑 socat 二进制，升级该程序需要相应固件支持",
+      "references": [],
+      "artifacts": []
+    },
+    {
+      "directory": "socks5",
+      "name": "socks5",
+      "status": "updated",
+      "previous_package_version": "4.2.1",
+      "package_version": "4.2.2",
+      "runtime_change": "Mihomo 1.19.25 → 1.19.36",
+      "note": "x86_64 使用 compatible 构建，MIPS 使用软浮点构建；保留现有分流和 DNS 逻辑",
+      "references": [],
+      "artifacts": [
+        {
+          "path": "plugins/socks5/bins/CrashCore-x86_64.tar.gz",
+          "sha256": "470dbe0a9d3c4ee1522117b74410a639449a8be2fe12de1f63144bfe270de106",
+          "source": {
+            "repo": "MetaCubeX/mihomo",
+            "version": "v1.19.36",
+            "release": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36",
+            "name": "mihomo-linux-amd64-compatible-v1.19.36.gz",
+            "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-amd64-compatible-v1.19.36.gz",
+            "sha256": "fd5dffb1d8b3a9428fc63b42dc31c7620165cb46a76e0fe313eb1d41ef4d0f69",
+            "upstream_digest": "sha256:fd5dffb1d8b3a9428fc63b42dc31c7620165cb46a76e0fe313eb1d41ef4d0f69",
+            "size": 25160087
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/socks5/bins/CrashCore-arm64.tar.gz",
+          "sha256": "654c50f134dbec3dcddd3f599a9b0fc7002ef08ba0d44196692cb85d975f6714",
+          "source": {
+            "repo": "MetaCubeX/mihomo",
+            "version": "v1.19.36",
+            "release": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36",
+            "name": "mihomo-linux-arm64-v1.19.36.gz",
+            "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-arm64-v1.19.36.gz",
+            "sha256": "8ded8c0519e8c10cecdc0e41f1317e798c47947f7337c91a562600ab3ce60925",
+            "upstream_digest": "sha256:8ded8c0519e8c10cecdc0e41f1317e798c47947f7337c91a562600ab3ce60925",
+            "size": 22864950
+          },
+          "arch": "arm64"
+        },
+        {
+          "path": "plugins/socks5/bins/CrashCore-mipsle.tar.gz",
+          "sha256": "c3c5e069b223ed137e27582b50ddd8597d3d75857c2fe06a808b98f30006e7b1",
+          "source": {
+            "repo": "MetaCubeX/mihomo",
+            "version": "v1.19.36",
+            "release": "https://github.com/MetaCubeX/mihomo/releases/tag/v1.19.36",
+            "name": "mihomo-linux-mipsle-softfloat-v1.19.36.gz",
+            "url": "https://github.com/MetaCubeX/mihomo/releases/download/v1.19.36/mihomo-linux-mipsle-softfloat-v1.19.36.gz",
+            "sha256": "9f3675475ad3db8241ba05d505e47bbcf2ef7bc2548c9eb791bdcb9a8c5520af",
+            "upstream_digest": "sha256:9f3675475ad3db8241ba05d505e47bbcf2ef7bc2548c9eb791bdcb9a8c5520af",
+            "size": 22430032
+          },
+          "arch": "mipsle",
+          "float_abi": "soft-float (official build, ELF/build-info check or QEMU 24Kc smoke test)"
+        }
+      ]
+    },
+    {
+      "directory": "socks5-extapi",
+      "name": "extapi",
+      "status": "installer_fix",
+      "previous_package_version": "1.0.1",
+      "package_version": "1.0.2",
+      "runtime_change": "仓库自有脚本",
+      "note": "修复安装脚本缺失 `then`，保留 token",
+      "references": [],
+      "artifacts": []
+    },
+    {
+      "directory": "syslog",
+      "name": "syslog",
+      "status": "retained",
+      "previous_package_version": "1.0.1",
+      "package_version": "1.0.1",
+      "runtime_change": "固件配套脚本",
+      "note": "未找到较新的可验证配套版本，保留",
+      "references": [],
+      "artifacts": []
+    },
+    {
+      "directory": "tailscale",
+      "name": "tailscale",
+      "status": "updated",
+      "previous_package_version": "1.98.3",
+      "package_version": "1.106.6",
+      "runtime_change": "1.98.3 → 1.106.6",
+      "note": "[官方稳定源](https://pkgs.tailscale.com/stable/)当前可下载的 x86_64 静态包；GitHub 已有 1.106.7，但对应静态包校验地址返回 404，故未使用",
+      "references": [
+        "https://pkgs.tailscale.com/stable/"
+      ],
+      "artifacts": [
+        {
+          "path": "plugins/tailscale/bin/tailscale",
+          "sha256": "874b57e573419c8500963bdb58e8e32b4da6bceb5495b1bd1e2bc05ee33d5db5",
+          "source": {
+            "name": "tailscale_1.106.6_amd64.tgz",
+            "url": "https://pkgs.tailscale.com/stable/tailscale_1.106.6_amd64.tgz",
+            "sha256": "c5913f5e0ffe507759df6bdc318c6668b808dd798dd48ccdb085403c3b702eb7",
+            "upstream_digest": "sha256:c5913f5e0ffe507759df6bdc318c6668b808dd798dd48ccdb085403c3b702eb7",
+            "version": "1.106.6"
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/tailscale/bin/tailscaled",
+          "sha256": "a1c0b6a83d5647bffb94b02f9a2532f19f82f7df47e728ba5242fb134efd21a5",
+          "source": {
+            "name": "tailscale_1.106.6_amd64.tgz",
+            "url": "https://pkgs.tailscale.com/stable/tailscale_1.106.6_amd64.tgz",
+            "sha256": "c5913f5e0ffe507759df6bdc318c6668b808dd798dd48ccdb085403c3b702eb7",
+            "upstream_digest": "sha256:c5913f5e0ffe507759df6bdc318c6668b808dd798dd48ccdb085403c3b702eb7",
+            "version": "1.106.6"
+          },
+          "arch": "x86_64"
+        }
+      ]
+    },
+    {
+      "directory": "uu",
+      "name": "uu",
+      "status": "retained",
+      "previous_package_version": "2.0.0",
+      "package_version": "2.0.0",
+      "runtime_change": "安装时由官方接口获取",
+      "note": "现有安装器动态获取 UU 程序，没有固定捆绑内核可替换",
+      "references": [],
+      "artifacts": []
+    },
+    {
+      "directory": "vidblock",
+      "name": "vidblock",
+      "status": "retained",
+      "previous_package_version": "2.0.0",
+      "package_version": "2.0.0",
+      "runtime_change": "固件配套脚本",
+      "note": "未找到较新的可验证配套版本，保留",
+      "references": [],
+      "artifacts": []
+    },
+    {
+      "directory": "vlmcsd",
+      "name": "vlmcsd",
+      "status": "retained",
+      "previous_package_version": "1.1.9",
+      "package_version": "1.1.9",
+      "runtime_change": "保留原程序",
+      "note": "未确认到适合当前固件的更高官方构建，不冒充已更新",
+      "references": [],
+      "artifacts": []
+    },
+    {
+      "directory": "vnt",
+      "name": "vnt",
+      "status": "updated",
+      "previous_package_version": "1.2.7",
+      "package_version": "1.2.8",
+      "runtime_change": "1.2.14 → 1.2.16",
+      "note": "[VNT 1.x 最新发布](https://github.com/vnt-dev/vnt/releases/tag/v1.2.16)；2.0.13 更改程序及配置，按兼容要求暂不跨大版本",
+      "references": [
+        "https://github.com/vnt-dev/vnt/releases/tag/v1.2.16"
+      ],
+      "artifacts": [
+        {
+          "path": "plugins/vnt/bins/vnt-cli-x86_64",
+          "sha256": "274030cf35e353b93952da654039214fd260896938bbba03329b5d43f0ddce47",
+          "source": {
+            "repo": "vnt-dev/vnt",
+            "version": "v1.2.16",
+            "release": "https://github.com/vnt-dev/vnt/releases/tag/v1.2.16",
+            "name": "vnt-x86_64-unknown-linux-musl-v1.2.16.tar.gz",
+            "url": "https://github.com/vnt-dev/vnt/releases/download/v1.2.16/vnt-x86_64-unknown-linux-musl-v1.2.16.tar.gz",
+            "sha256": "07c4bed936fb582dd77693b8b2092fbd6e31da7cb704a59990988db752cb012a",
+            "upstream_digest": null,
+            "size": 3600175
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/vnt/bins/vnt-cli-arm64",
+          "sha256": "dc52c094b956901a31f31d5dbade80c909d1b1ae8dc88a9430693aa43a4cd4c9",
+          "source": {
+            "repo": "vnt-dev/vnt",
+            "version": "v1.2.16",
+            "release": "https://github.com/vnt-dev/vnt/releases/tag/v1.2.16",
+            "name": "vnt-aarch64-unknown-linux-musl-v1.2.16.tar.gz",
+            "url": "https://github.com/vnt-dev/vnt/releases/download/v1.2.16/vnt-aarch64-unknown-linux-musl-v1.2.16.tar.gz",
+            "sha256": "66f717b420c722daecbb5624187c09b2ad9642b2442d45d65be3906a31e1a687",
+            "upstream_digest": null,
+            "size": 3372807
+          },
+          "arch": "arm64"
+        },
+        {
+          "path": "plugins/vnt/bins/vnt-cli-mipsle",
+          "sha256": "368a7dc991e146817033e787d364255f134610aa3c6ab4e4803770c7a7433829",
+          "source": {
+            "repo": "vnt-dev/vnt",
+            "version": "v1.2.16",
+            "release": "https://github.com/vnt-dev/vnt/releases/tag/v1.2.16",
+            "name": "vnt-mipsel-unknown-linux-musl-v1.2.16.tar.gz",
+            "url": "https://github.com/vnt-dev/vnt/releases/download/v1.2.16/vnt-mipsel-unknown-linux-musl-v1.2.16.tar.gz",
+            "sha256": "c14f26b5088716de0c6a6310d206622c7364fdebae48941e884cd92f391c369c",
+            "upstream_digest": null,
+            "size": 2834428
+          },
+          "arch": "mipsle",
+          "float_abi": "soft-float (official build, ELF/build-info check or QEMU 24Kc smoke test)"
+        }
+      ]
+    },
+    {
+      "directory": "vnts",
+      "name": "vnts",
+      "status": "retained",
+      "previous_package_version": "1.0.2",
+      "package_version": "1.0.2",
+      "runtime_change": "1.2.12",
+      "note": "已是 [VNTS 1.x 最新发布](https://github.com/vnt-dev/vnts/releases/tag/v1.2.12)；暂不跨至 2.0.9",
+      "references": [
+        "https://github.com/vnt-dev/vnts/releases/tag/v1.2.12"
+      ],
+      "artifacts": []
+    },
+    {
+      "directory": "vremote",
+      "name": "vremote",
+      "status": "retained",
+      "previous_package_version": "1.2.5",
+      "package_version": "1.2.5",
+      "runtime_change": "固件配套脚本",
+      "note": "未找到较新的可验证配套版本，保留",
+      "references": [],
+      "artifacts": []
+    },
+    {
+      "directory": "zerotier",
+      "name": "zerotier",
+      "status": "updated",
+      "previous_package_version": "1.1.9",
+      "package_version": "1.1.10",
+      "runtime_change": "1.14.1 → 1.16.2",
+      "note": "[ZeroTier](https://github.com/zerotier/ZeroTierOne/releases/tag/1.16.2) 官方源码静态构建，保留网络配置和原 CLI 接口",
+      "references": [
+        "https://github.com/zerotier/ZeroTierOne/releases/tag/1.16.2"
+      ],
+      "artifacts": [
+        {
+          "path": "plugins/zerotier/bin/zerotier-one",
+          "sha256": "fadee770a63498df7dcc6620e442b3fcd38d8176f8873fc17d5a44694541662c",
+          "source": {
+            "url": "https://github.com/zerotier/ZeroTierOne/tree/fe29cd88886e4f58547ba7f740b2d73eb49ab222",
+            "version": "1.16.2",
+            "commit": "fe29cd88886e4f58547ba7f740b2d73eb49ab222",
+            "build": "make -j4 ZT_STATIC=1 ZT_SSO_SUPPORTED=0"
+          },
+          "arch": "x86_64"
+        },
+        {
+          "path": "plugins/zerotier/bin/licenses/LICENSE-MPL.txt",
+          "sha256": "1f256ecad192880510e84ad60474eab7589218784b9a50bc7ceee34c2b91f1d5",
+          "source": {
+            "url": "https://github.com/zerotier/ZeroTierOne/tree/fe29cd88886e4f58547ba7f740b2d73eb49ab222",
+            "version": "1.16.2",
+            "commit": "fe29cd88886e4f58547ba7f740b2d73eb49ab222",
+            "build": "make -j4 ZT_STATIC=1 ZT_SSO_SUPPORTED=0"
+          }
+        }
+      ]
+    }
+  ]
+}
