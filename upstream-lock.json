@@ -1922,6 +1922,39 @@
       "artifacts": []
     },
     {
+      "directory": "nr_storage_move",
+      "name": "nr_storage_move",
+      "status": "added",
+      "previous_package_version": null,
+      "package_version": "1.0.0",
+      "runtime_change": "仓库自有脚本",
+      "note": "NativeRouting 3.7.27 x64 一次性插件存储迁移工具",
+      "references": [],
+      "artifacts": [
+        {
+          "path": "plugins/nr_storage_move/install.sh",
+          "sha256": "ee49210f9093c4212494fd22d0fcfe428bcd56161ddfc8facb912547775b41a9",
+          "source": {
+            "type": "local"
+          }
+        },
+        {
+          "path": "plugins/nr_storage_move/script/plugin_storage.sh",
+          "sha256": "4cfbe28cbfbb28de922d15610a60948b645fd3636372ffda7c57e7f12a6260b4",
+          "source": {
+            "type": "local"
+          }
+        },
+        {
+          "path": "plugins/nr_storage_move/logo.png",
+          "sha256": "76c6772c27e5290a599384da612bf4a86b08f205b04e7ccdfcdbf5dfd86cc43e",
+          "source": {
+            "type": "local"
+          }
+        }
+      ]
+    },
+    {
       "directory": "openp2p",
       "name": "openp2p",
       "status": "retained",
