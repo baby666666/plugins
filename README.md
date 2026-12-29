@@ -23,7 +23,7 @@ python build.py plugins build
 
 安装包生成于 `build/ipk/`，插件索引为 `build/plugins.json`。
 
-目前插件库包含 29 个已有插件、1 个扩展存储设置工具及 mitmcap 预编译包。原有 29 个插件的上游版本、兼容性处理及验证范围见
+目前插件库包含 29 个已有插件、1 个扩展存储设置工具及 mitmcap 主程序与菜单入口两个预编译包。原有 29 个插件的上游版本、兼容性处理及验证范围见
 [插件版本核对表](docs/upstream-versions.md)。更新文件的来源和 SHA-256
 记录在 [upstream-lock.json](upstream-lock.json)。
 
@@ -37,13 +37,15 @@ python tools/verify_upstream.py
 ## 发布现成 IPK
 
 `plugins/mitmcap/` 保存用户提供的 `mitmcap_1.1.3-1_x86_64.ipk`。
-其外部 `metadata.json` 使用 `prebuilt` 映射声明每个架构对应的包文件，
+`plugins/luci-app-mitmcap/` 保存配套菜单入口 `luci-app-mitmcap_1.1.3-1_all.ipk`。
+两个包分别原样发布；菜单入口需配合主程序使用。
+各自的外部 `metadata.json` 使用 `prebuilt` 映射声明每个架构对应的包文件，
 `logo.png` 仅用于插件市场列表。构建时按市场约定命名复制包文件，
 并将条目加入 `plugins.json`，不解包、不执行、不重新打包。
 
-mitmcap 的名称、版本 `1.1.3-1` 和架构 `x86_64` 取自上传文件名，
+两个包的名称、版本 `1.1.3-1` 和架构（主程序为 `x86_64`，菜单为 `all`）取自上传文件名，
 作者未提供；仅核对整包 SHA-256 以确保上传与发布文件一致，未检查包内内容或验证设备安装兼容性。
-在 x86_64 设备的插件市场刷新上述插件源后可找到该条目。
+在 x86_64 设备的插件市场刷新上述插件源后可找到两个条目；先安装主程序，再安装菜单入口。
 
 ## 发布
 

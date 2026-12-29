@@ -1825,6 +1825,26 @@
       ]
     },
     {
+      "directory": "luci-app-mitmcap",
+      "name": "luci-app-mitmcap",
+      "status": "user-provided-prebuilt",
+      "package_version": "1.1.3-1",
+      "note": "用户确认此包为 mitmcap 的配套菜单入口；名称、版本和架构取自文件名。仅核对整包 SHA-256，不检查包内内容，不验证安装兼容性。外部 logo 为通用 M 图标。",
+      "references": [],
+      "artifacts": [
+        {
+          "path": "plugins/luci-app-mitmcap/luci-app-mitmcap_1.1.3-1_all.ipk",
+          "sha256": "4d92f8b758e8ceb325cd1657d48c5b39099cbeeb4e745062e56da7195eb5c67a",
+          "source": {
+            "type": "user-upload",
+            "name": "luci-app-mitmcap_1.1.3-1_all.ipk",
+            "size": 2092
+          },
+          "declared_architecture": "all"
+        }
+      ]
+    },
+    {
       "directory": "lucky",
       "name": "lucky",
       "status": "updated",
