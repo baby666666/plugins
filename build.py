@@ -82,13 +82,6 @@ def build_sigle_plugin(plugin_path: str, output_dir: str, metadata: dict[str, st
             version=metadata["version"],
             timestamp=ts
         )
-
-    tar_path = os.path.join(output_dir, f"{full_name}.ipk")
-    if "prebuilt" in metadata:
-        # Publish opaque packages without opening, extracting or repacking them.
-        source = os.path.join(plugin_path, metadata["prebuilt"][arch])
-        shutil.copyfile(source, tar_path)
-        return
     
     plugin_meta = {
         "name": metadata["name"],
@@ -100,6 +93,8 @@ def build_sigle_plugin(plugin_path: str, output_dir: str, metadata: dict[str, st
         "releasenotes": metadata.get("releasenotes", ""),
         "upgradetype": metadata.get("upgradetype", ""),
     }
+
+    tar_path = os.path.join(output_dir, f"{full_name}.ipk")
 
     base_dir = '.'
 
@@ -150,8 +145,6 @@ def build_plugin(plugin_path: str, output_dir: str) -> dict[str, str]:
     archs = metadata.get("arch", [])
     if not archs:
         archs = ["all"]
-    if "prebuilt" in metadata and set(metadata["prebuilt"]) != set(archs):
-        raise ValueError("prebuilt packages must match the declared architectures")
     ts = get_timestamp()
     for arch in archs:
         build_sigle_plugin(plugin_path, output_dir, metadata, arch, ts)
